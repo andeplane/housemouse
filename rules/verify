@@ -1,0 +1,28 @@
+#!/bin/sh
+# The generator pins the stack here so deleting a manifest fails the job.
+set -eu
+cd "$(dirname "$0")"
+stack='typescript'
+install_locked() {
+    npm ci --ignore-scripts --no-audit --no-fund --include=dev
+}
+(cd .quality && install_locked)
+tools=.quality/node_modules/.bin
+
+case "$stack" in
+    rust)
+        ./check.sh
+        set -- app/src projects/src memory/src
+        ;;
+    typescript|typescript-react)
+        install_locked
+        npm run check
+        "$tools/oxlint" --deny-warnings -c .quality/oxlint.json src
+        if [ "$stack" = typescript ]; then npm run demo; fi
+        set -- src
+        ;;
+    *) echo "Unknown template. Run create.py to generate a standalone project." >&2; exit 2 ;;
+esac
+
+"$tools/energy-state-analyzer" "$@" --only cognitive --fail-on high --report human
+"$tools/energy-state-analyzer" "$@" --only coherence,inversion,oversized-block --fail-on medium --report human

@@ -1,0 +1,8 @@
+{
+  "name": "architecture-checks",
+  "private": true,
+  "devDependencies": {
+    "energy-state-analyzer": "2.2.0",
+    "oxlint": "1.87.0"
+  }
+}
