@@ -6,6 +6,14 @@
 
 Housemouse is a mouse-sized adventure set in a real house. Climb furniture, squeeze through hidden passages and follow a story that starts in a matchbox. In free exploration, choose a toy and explore at your own pace. The game uses TypeScript, Three.js and Vite and runs in the browser without a backend.
 
+## Screenshots
+
+![Looking up at bookshelves and a golden archway from under the stairs](docs/screenshots/under-stairs.webp)
+
+![A toy pirate ship with a climbable ladder in free exploration](docs/screenshots/ship.webp)
+
+![Exploring the garden from behind a plush dog](docs/screenshots/garden.webp)
+
 ## How to play
 
 The menus are in Norwegian. Choose **Spill** for the story or **Fri utforsking** to pick a toy and a starting point. Follow the golden arrow to the next story objective and approach objects to see what you can do with them.
