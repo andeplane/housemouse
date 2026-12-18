@@ -2,7 +2,7 @@
 
 [Play in your browser](https://andeplane.github.io/demos/housemouse/) · [Customize it for your own house](CUSTOMIZE.md) · [Project guide](https://andeplane.github.io/projects/housemouse/)
 
-Housemouse is a mouse-sized adventure through a 3D recreation of my house, built from a video walkthrough. Climb furniture, squeeze through hidden passages and follow a story that starts in a matchbox. In free exploration, choose a toy and explore at your own pace. The game uses TypeScript, Three.js and Vite and runs in the browser without a backend.
+Housemouse is a mouse-sized adventure through a 3D recreation of my house, built from a video walkthrough **using GPT-6.3 Astra**. Climb furniture, squeeze through hidden passages and follow a story that starts in a matchbox. In free exploration, choose a toy and explore at your own pace. The game uses TypeScript, Three.js and Vite and runs in the browser without a backend.
 
 ## Screenshots
 
