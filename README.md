@@ -2,17 +2,21 @@
 
 [Play in your browser](https://andeplane.github.io/demos/housemouse/) · [Customize it for your own house](CUSTOMIZE.md) · [Project guide](https://andeplane.github.io/projects/housemouse/)
 
-![Housemouse artwork showing a mouse carrying a golden key](public/housemouse.webp)
-
-Housemouse is a mouse-sized adventure set in a real house. Climb furniture, squeeze through hidden passages and follow a story that starts in a matchbox. In free exploration, choose a toy and explore at your own pace. The game uses TypeScript, Three.js and Vite and runs in the browser without a backend.
+Housemouse is a mouse-sized adventure through a 3D recreation of my house, built from a video walkthrough. Climb furniture, squeeze through hidden passages and follow a story that starts in a matchbox. In free exploration, choose a toy and explore at your own pace. The game uses TypeScript, Three.js and Vite and runs in the browser without a backend.
 
 ## Screenshots
 
-![Looking up at bookshelves and a golden archway from under the stairs](docs/screenshots/under-stairs.webp)
+**Kitchen**
 
-![A toy pirate ship with a climbable ladder in free exploration](docs/screenshots/ship.webp)
+![Looking down the kitchen aisle between the oven and the sink, with a ladder up to the counter](docs/screenshots/kitchen.webp)
 
-![Exploring the garden from behind a plush dog](docs/screenshots/garden.webp)
+**Living room**
+
+![A toy figure on the living room floor beside the red sofa, round coffee table, and armchair](docs/screenshots/living-room.webp)
+
+**Downstairs bathroom**
+
+![Looking up at the wall-mounted toilet, sink cabinet, and ladders in the downstairs bathroom](docs/screenshots/bathroom.webp)
 
 ## How to play
 
