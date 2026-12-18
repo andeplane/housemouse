@@ -1,3 +1,4 @@
+import { tr } from './i18n.ts'
 import * as T from 'three'
 import type { Motor } from './movement.ts'
 import type { Sound } from './sound.ts'
@@ -55,8 +56,8 @@ export function playthings(scene: T.Scene, items: Map<string, T.Group>, audio: S
       jewel.position.set(2.944, 3.363 + Math.sin(timer * 3) * 0.007, -10.67)
       if (last < 0.8 && progress >= 0.8) audio.play('collect')
     }
-    if (byLamp) return light ? 'Slukk pianolampa' : 'Tenn pianolampa'
-    if (bySafe) return open ? 'Lukk safen' : 'Vri om låsen'
+    if (byLamp) return light ? tr('Slukk pianolampa', 'Turn off the piano lamp') : tr('Tenn pianolampa', 'Turn on the piano lamp')
+    if (bySafe) return open ? tr('Lukk safen', 'Close the safe') : tr('Vri om låsen', 'Turn the lock')
     let nearest = '',
       distance = 0.109
     for (const id of sweets) {
@@ -77,7 +78,12 @@ export function playthings(scene: T.Scene, items: Map<string, T.Group>, audio: S
       audio.play(nearest === 'kjokken-drops' ? 'stun' : 'pickup')
     }
     return nearest
-      ? ['Smak på en rød fisk', 'Smak på et surt drops', 'Spis sjokoladeegget', 'Smak på sjokoladen'][
+      ? [
+          tr('Smak på en rød fisk', 'Try a red gummy fish'),
+          tr('Smak på et surt drops', 'Try a sour candy'),
+          tr('Spis sjokoladeegget', 'Eat the chocolate egg'),
+          tr('Smak på sjokoladen', 'Taste the chocolate'),
+        ][
           sweets.indexOf(nearest)
         ]
       : ''

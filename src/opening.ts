@@ -3,10 +3,12 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 import { figure, outfit, poseFigure } from './figures.ts'
 import type { Beat, ChapterFactory, Frame, Spawn } from './chapter.ts'
 import type { Point } from './map.ts'
+import { tr } from './i18n.ts'
 
 const bed: Spawn = [1.075, 0, -5.955, Math.PI - 0.12, -0.08]
 const shortKnock: Point = [1.048, 0, -5.886]
 const longKnock: Point = [1.193, 0, -5.886]
+const knockingArea: Point = [1.111, 0, -5.886]
 const pianoFoot: Point = [0.735, 0, -4.976]
 const pianoTop: Point = [0.492, 0.766, -4.976]
 const ivoryKey: Point = [0.492, 0.766, -4.696]
@@ -50,7 +52,7 @@ export const opening: ChapterFactory = (stage) => {
   // The real stair return forms the back of the skirting nook. The matchbox
   // has an open drawer with a folded blanket and a single match left inside.
   const home = new T.Group()
-  home.name = 'Fyrstikkeska'
+  home.name = tr('Fyrstikkeska', 'Matchbox')
   root.add(home)
   slab(home, [1.078, 0.003, -5.999], [0.236, 0.006, 0.204], paper, 0.002)
   slab(home, [1.078, 0.016, -6.107], [0.24, 0.03, 0.01], paper, 0.003)
@@ -72,7 +74,7 @@ export const opening: ChapterFactory = (stage) => {
   match.add(tip)
 
   const entrance = new T.Group()
-  entrance.name = 'Skyvedøra'
+  entrance.name = tr('Skyvedøra', 'Sliding door')
   root.add(entrance)
   for (const x of [0.986, 1.236]) {
     const at: Point = [x, 0.139, -5.812]
@@ -118,7 +120,7 @@ export const opening: ChapterFactory = (stage) => {
   // Soft wood wedges and a brass roller skid underneath the piano. It
   // skitters back every time the rear carrier hits the same bass key.
   const skid = new T.Group()
-  skid.name = 'Pianoflytting'
+  skid.name = tr('Pianoflytting', 'Moving the piano')
   root.add(skid)
   slab(skid, [0, 0.018, 0], [0.032, 0.014, 0.405], wood, 0.004)
   for (const z of [-0.17, 0, 0.17]) {
@@ -128,7 +130,7 @@ export const opening: ChapterFactory = (stage) => {
     skid.add(roller)
   }
   const note = new T.Group()
-  note.name = 'Den gylne tangenten'
+  note.name = tr('Den gylne tangenten', 'The golden piano key')
   root.add(note)
   const noteLight = slab(note, [0.469, 0.769, ivoryKey[2]], [0.074, 0.003, 0.018], amber, 0.001)
   const noteGem = new T.Mesh(new T.OctahedronGeometry(0.015), amber)
@@ -157,9 +159,10 @@ export const opening: ChapterFactory = (stage) => {
   let stageOneAt = -Infinity
   let passedDoor = false
   let hallCorner = false
+  const doorOpeningHint = tr('Den skjulte døra glir opp.', 'The hidden door slides open.')
   function animate(frame: Frame) {
     const { step, time, player: p } = frame
-    const slide = progress === 3 ? T.MathUtils.smoothstep(time - unlockedAt, 0.12, 0.88) : 0
+    const slide = progress === pattern.length ? T.MathUtils.smoothstep(time - unlockedAt, 0.12, 0.88) : 0
     door.position.y = (step > 0 ? 1 : slide) * 0.137
     doorBounds.y0 = door.position.y
     doorBounds.y1 = door.position.y + 0.129
@@ -182,6 +185,7 @@ export const opening: ChapterFactory = (stage) => {
     }
     const knockAge = time - lastKnock
     for (const [i, pad] of strikers.entries()) {
+      pad.material = step === 0 && pattern[progress] === i ? amber : metal
       pad.position.z =
         -0.025 +
         (i === lastKind && knockAge < 0.29 ? Math.sin(knockAge * 19) * (0.006 - 0.021 * knockAge) : 0)
@@ -271,56 +275,67 @@ export const opening: ChapterFactory = (stage) => {
       animate(frame)
       if (step === 0) {
         if (progress === pattern.length) {
-          const openingDoor = { hint: 'Den skjulte døra glir opp.' }
+          const openingDoor = { hint: doorOpeningHint }
           return time - unlockedAt > 0.89
-            ? { ...openingDoor, next: 1, message: 'Noen strever på den andre siden.' }
+            ? { ...openingDoor, next: 1, message: tr('Noen strever på den andre siden.', 'Someone is struggling on the other side.') }
             : openingDoor
         }
-        const first = near(frame, shortKnock, 0.116)
-        const second = near(frame, longKnock, 0.116)
-        const kind = first && second ? Number(p.x > 1.1205) : first ? 0 : second ? 1 : -1
-        const beat: Beat = {
-          hint: `Svar på bankingen med to korte og ett langt bank. ${progress} av 3.`,
-          goal: progress === 2 ? longKnock : shortKnock,
-          prompt: kind === 0 ? 'Bank kort' : kind === 1 ? 'Bank langt' : undefined,
-        }
-        if (action && kind >= 0) {
-          lastKnock = time
-          lastKind = kind
-          audio.play('click')
-          if (kind === 1) audio.piano(42)
-          if (kind === pattern[progress]) {
-            progress++
-            if (progress === 3) unlockedAt = time
-          } else {
-            progress = kind === 0 ? 1 : 0
-            beat.message = 'Lytt igjen: to korte, ett langt.'
+        if (!near(frame, knockingArea, 0.18)) {
+          return {
+            hint: tr('Gå bort til den grønne døra for å banke.', 'Move closer to the green door to knock.'),
+            goal: knockingArea,
           }
         }
-        return beat
+        if (action) {
+          const kind = pattern[progress]
+          lastKnock = time
+          lastKind = kind
+          if (kind === 1) audio.piano(42)
+          else audio.play('click')
+          progress++
+          if (progress === pattern.length) {
+            unlockedAt = time
+            return { hint: doorOpeningHint, usedAction: true }
+          }
+        }
+        const instruction = frame.touch
+          ? progress === 0
+            ? tr('Trykk på gullknappen tre ganger.', 'Tap the gold button three times.')
+            : tr('Trykk på gullknappen igjen.', 'Tap the gold button again.')
+          : progress === 0
+            ? tr('Trykk E tre ganger.', 'Press E three times.')
+            : tr('Trykk E igjen.', 'Press E again.')
+        return {
+          hint: tr(
+            `Bank på døra. ${instruction} To korte, ett langt. ${progress} av 3.`,
+            `Knock on the door. ${instruction} Two short, one long. ${progress} of 3.`,
+          ),
+          goal: pattern[progress] === 0 ? shortKnock : longKnock,
+          prompt: pattern[progress] === 0 ? tr('Bank kort', 'Short knock') : tr('Bank langt', 'Long knock'),
+        }
       }
       if (step === 1) {
         passedDoor ||= p.z > -5.789 || Math.hypot(p.x - arch[0], p.z - arch[2]) > 0.36 || p.y > 0.05
         const onKeys = p.y >= 0.759 && p.x <= 0.55
         const onNote = near(frame, ivoryKey, 0.052)
         const beat: Beat = !passedDoor
-          ? { hint: 'Gå gjennom den skjulte døra.', goal: arch }
+          ? { hint: tr('Gå gjennom den skjulte døra.', 'Go through the hidden door.'), goal: arch }
           : !onKeys
             ? {
-                hint: 'Seks klossefolk prøver å flytte pianoet. Klatre stigen opp til tangentene.',
+                hint: tr('Seks klossefolk prøver å flytte pianoet. Klatre stigen opp til tangentene.', 'Six toy figures are trying to move the piano. Climb the ladder to the keys.'),
                 goal: pianoFoot,
               }
             : {
-                hint: 'Spill på den gylne tangenten, så hører du hvem som svarer.',
+                hint: tr('Spill på den gylne tangenten, så hører du hvem som svarer.', 'Play the golden key and listen for a reply.'),
                 goal: ivoryKey,
-                prompt: onNote ? 'Spill den gylne tangenten' : undefined,
+                prompt: onNote ? tr('Spill den gylne tangenten', 'Play the golden key') : undefined,
               }
         if (action && onNote) {
           audio.piano(76)
           audio.piano(44, 0.31)
           audio.piano(44, 0.54)
           audio.piano(37, 0.82)
-          return { ...beat, next: 2, message: 'Veggen svarer. To korte bank og ett langt.' }
+          return { ...beat, next: 2, message: tr('Veggen svarer. To korte bank og ett langt.', 'The wall answers with two short knocks and one long knock.') }
         }
         return beat
       }
@@ -330,15 +345,15 @@ export const opening: ChapterFactory = (stage) => {
           audio.play('pickup')
           guidedAt = time
           return {
-            hint: 'Følg den gule hjelmen.',
+            hint: tr('Følg den gule hjelmen.', 'Follow the yellow helmet.'),
             next: 3,
-            message: '«Jeg har en korkpistol til deg ved musegangen. Kom!»',
+            message: tr('«Jeg har en korkpistol til deg ved musegangen. Kom!»', '“I have a cork gun for you by the mouse passage. Come on!”'),
           }
         }
         return {
-          hint: 'Snakk med klossefyren med gul hjelm oppe på pianoet.',
+          hint: tr('Snakk med klossefyren med gul hjelm oppe på pianoet.', 'Talk to the toy in the yellow helmet on top of the piano.'),
           goal: p.y < 0.72 ? pianoFoot : helmetTop,
-          prompt: close ? 'Snakk med gul hjelm' : undefined,
+          prompt: close ? tr('Snakk med gul hjelm', 'Talk to the toy in the yellow helmet') : undefined,
         }
       }
       const close = near(frame, hallway, 0.125)
@@ -350,9 +365,9 @@ export const opening: ChapterFactory = (stage) => {
             ? hallway
             : [1.35, 0, -5.41]
       return {
-        hint: 'Følg den gule hjelmen tilbake til musegangen. Korkpistolen ligger like innenfor.',
+        hint: tr('Følg den gule hjelmen tilbake til musegangen. Korkpistolen ligger like innenfor.', 'Follow the yellow helmet back to the mouse passage. The cork gun is just inside.'),
         goal,
-        prompt: close ? 'Gå inn i musegangen' : undefined,
+        prompt: close ? tr('Gå inn i musegangen', 'Enter the mouse passage') : undefined,
         done: close && action,
       }
     },

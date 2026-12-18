@@ -27,7 +27,7 @@ export type Frame = {
   ending?: Ending
 }
 export type Beat = {
-  hint: string // Persistent short objective, in Norwegian.
+  hint: string // Persistent short objective in the current language.
   goal?: Point // Guide arrow. Prefer feet at a reachable interaction point.
   prompt?: string // Action button appears for this interaction.
   usedAction?: boolean // The chapter consumed the action, even if its prompt changed.

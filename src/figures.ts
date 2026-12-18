@@ -1,3 +1,4 @@
+import { tr } from './i18n.ts'
 import * as T from 'three'
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
 import { makeAtlas, skin } from './wardrobe.ts'
@@ -7,20 +8,20 @@ export type Outfit = { top: number; pants: number; face: number; hat: number; ge
 export const BRICK_SCALE = 0.445
 export const counts: Outfit = { top: 50, pants: 50, face: 12, hat: 12, gear: 8 }
 export const hatNames = [
-  'Matroslue',
-  'Sjørøverhatt',
-  'Romhjelm',
-  'Skogshatt',
-  'Ridderhjelm',
-  'Skyggelue',
-  'Alpelue',
-  'Oppdagerhatt',
-  'Hårsveis',
-  'Krone',
-  'Trollmannshatt',
-  'Uten hatt',
+  tr('Matroslue', "Sailor cap"),
+  tr('Sjørøverhatt', "Pirate hat"),
+  tr('Romhjelm', "Space helmet"),
+  tr('Skogshatt', "Forest hat"),
+  tr('Ridderhjelm', "Knight helmet"),
+  tr('Skyggelue', "Baseball cap"),
+  tr('Alpelue', "Beret"),
+  tr('Oppdagerhatt', "Explorer hat"),
+  tr('Hårsveis', "Hair"),
+  tr('Krone', "Crown"),
+  tr('Trollmannshatt', "Wizard hat"),
+  tr('Uten hatt', "No hat"),
 ]
-export const gearNames = ['Tomme hender', 'Sabel', 'Kikkert', 'Lykt', 'Pensel', 'Slikkepinne', 'Nøkkel', 'Hammer']
+export const gearNames = [tr('Tomme hender', "Empty hands"), tr('Sabel', "Sabre"), tr('Kikkert', "Spyglass"), tr('Lykt', "Lantern"), tr('Pensel', "Paintbrush"), tr('Slikkepinne', "Lollipop"), tr('Nøkkel', "Key"), tr('Hammer', "Hammer")]
 
 export function outfit(seed: number): Outfit {
   let state = seed | 0

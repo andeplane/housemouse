@@ -1,0 +1,22 @@
+#game-language {
+  position: fixed;
+  z-index: 1;
+  top: var(--top);
+  right: calc(var(--right) + 58px);
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid #fff3d48c;
+  border-radius: 22px;
+  background: #092835;
+  color: #fff6df;
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+#game-language:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+#menu:not([data-state='home'], [data-state='pause']) #game-language {
+  display: none;
+}

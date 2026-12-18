@@ -1,3 +1,5 @@
+import { tr } from './i18n.ts'
+import { localizeMarkup } from './localize-markup.ts'
 import * as T from 'three'
 import './style.css'
 import { Controls } from './input.ts'
@@ -32,6 +34,7 @@ import { createStoryUI, duckLetter, storyEndings, storyScenes } from './storyui.
 const el = (id: string) => document.getElementById(id)!
 const canvas = el('scene') as HTMLCanvasElement
 const help = el('instructions') as HTMLDialogElement
+localizeMarkup()
 const ui = createStoryUI()
 const audio = new Sound()
 let muted = false
@@ -41,7 +44,7 @@ el('audio').onclick = () => {
   audio.start()
   audio.play('click')
   el('audio').setAttribute('aria-pressed', String(muted))
-  el('audio').setAttribute('aria-label', muted ? 'Slå på lyd' : 'Slå av lyd')
+  el('audio').setAttribute('aria-label', muted ? tr('Slå på lyd', "Unmute sound") : tr('Slå av lyd', "Mute sound"))
 }
 el('help').onclick = () => help.showModal()
 el('close').onclick = () => help.close()
@@ -292,12 +295,12 @@ async function boot() {
         player.x < b.x1 + 0.08,
     )
     const climbHint = player.climbing
-      ? 'Se opp eller ned og gå · Stopp for å henge'
+      ? tr('Se opp eller ned og gå · Stopp for å henge', "Look up or down and move · Stop to hang on")
       : nearLadder
-        ? 'Gå mot stigen · Se opp eller ned'
+        ? tr('Gå mot stigen · Se opp eller ned', "Move toward the ladder · Look up or down")
         : ''
     ui.update({
-      chapter: exploring ? (choice?.name ?? 'Fri utforsking') : storyScenes[chapter].chapter,
+      chapter: exploring ? (choice?.name ?? tr('Fri utforsking', "Free exploration")) : storyScenes[chapter].chapter,
       chapterId: exploring ? 'free' : chapter,
       progress: exploring ? '' : chapterProgress(chapter),
       keys: chapter === 'keys' && !exploring ? quest.score : undefined,
@@ -306,7 +309,7 @@ async function boot() {
       hurt: quest.hurt,
       message: quest.message || (time < storyMessageUntil ? storyMessage : ''),
       hint: heatWarning || climbHint || propHint || beat.hint || keyHint,
-      prompt: quest.vacuumPrompt || beat.prompt || (quest.armed && controls.isTouch ? 'Skyt en kork' : ''),
+      prompt: quest.vacuumPrompt || beat.prompt || (quest.armed && controls.isTouch ? tr('Skyt en kork', "Fire a cork") : ''),
       guideAngle: goal ? Math.atan2(goal[0] - player.x, player.z - goal[2]) + controls.yaw : undefined,
       free: exploring,
     })
@@ -494,10 +497,13 @@ async function boot() {
     spawnExploration()
     resume()
   })
-  const chooseToy = { label: 'Fri utforsking', run: openStudio }
+  const chooseToy = { label: tr('Fri utforsking', "Free exploration"), run: openStudio }
 
   function chapterProgress(chapter: ChapterId) {
-    return `${campaign.isReplay ? 'Omspill · ' : ''}${CHAPTER_IDS.indexOf(chapter) + 1} av ${CHAPTER_IDS.length}`
+    const index = CHAPTER_IDS.indexOf(chapter) + 1
+    const total = CHAPTER_IDS.length
+    const replay = campaign.isReplay ? tr('Omspill · ', 'Replay · ') : ''
+    return replay + tr(`${index} av ${total}`, `${index} of ${total}`)
   }
 
   function showIntro(scene: keyof typeof storyScenes) {
@@ -505,7 +511,7 @@ async function boot() {
     ui.show({
       ...storyScenes[scene],
       type: 'intro',
-      primary: { label: 'Fortsett', run: resume },
+      primary: { label: tr('Fortsett', "Continue"), run: resume },
       progress: chapterProgress(campaign.state.chapter),
       story: campaign.isReplay ? rejoinStory : undefined,
     })
@@ -518,16 +524,16 @@ async function boot() {
       type: 'home',
       title: 'Housemouse',
       description: state.complete
-        ? 'Milo har våknet, og klossefolka har satt seg til frokost. Spill en del av historien igjen, eller finn på noe nytt i huset.'
+        ? tr('Milo har våknet, og klossefolka har satt seg til frokost. Spill en del av historien igjen, eller finn på noe nytt i huset.', "Milo is awake, and the toy figures are having breakfast. Replay a chapter or find something new to do around the house.")
         : storyScenes[scene].description,
       progress:
         state.chapter !== 'opening' || state.step > 0
           ? storyScenes[scene].title + ' · ' + chapterProgress(state.chapter)
           : undefined,
       primary: state.complete
-        ? { label: 'Se slutten', run: showCredits }
+        ? { label: tr('Se slutten', "Watch the ending"), run: showCredits }
         : {
-            label: state.chapter === 'opening' && state.step === 0 ? 'Spill' : 'Fortsett historien',
+            label: state.chapter === 'opening' && state.step === 0 ? tr('Spill', "Play") : tr('Fortsett historien', "Continue story"),
             run: resume,
           },
       free: chooseToy,
@@ -545,11 +551,11 @@ async function boot() {
       stop()
       ui.show({
         type: 'intro',
-        title: 'Kapittelet er ferdig',
-        description: 'Fortsett fra lagringspunktet ditt eller spill et annet kapittel på nytt.',
+        title: tr('Kapittelet er ferdig', "Chapter complete"),
+        description: tr('Fortsett fra lagringspunktet ditt eller spill et annet kapittel på nytt.', "Continue from your checkpoint or replay another chapter."),
         chapter: storyScenes[previous].chapter,
         progress: chapterProgress(previous),
-        primary: { label: 'Tilbake til historien', run: rejoinStory },
+        primary: { label: tr('Tilbake til historien', "Back to the story"), run: rejoinStory },
         chapters: chapterChoices(),
       })
     } else if (result === 'next') {
@@ -606,9 +612,9 @@ async function boot() {
       type: 'credits',
       progress: campaign.isReplay ? chapterProgress(campaign.state.chapter) : undefined,
       primary: campaign.isReplay
-        ? { label: 'Tilbake til historien', run: rejoinStory }
+        ? { label: tr('Tilbake til historien', "Back to the story"), run: rejoinStory }
         : {
-            label: 'Fortsett som mus',
+            label: tr('Fortsett som mus', "Continue as the mouse"),
             run: () => {
               enterExploration()
               resume()
@@ -621,7 +627,7 @@ async function boot() {
         ui.show({
           ...duckLetter,
           type: 'letter',
-          primary: { label: 'Tilbake', run: showCredits },
+          primary: { label: tr('Tilbake', "Back"), run: showCredits },
         })
       },
     })
@@ -631,14 +637,14 @@ async function boot() {
     stop()
     ui.show({
       type: 'caught',
-      title: 'Tatt på fersken!',
+      title: tr('Tatt på fersken!', "Caught!"),
       description: quest.caughtByVacuum
-        ? 'Roborock tok deg. Prøv å hoppe over den eller smett unna. Du fortsetter fra siste lagringspunkt med tre nye liv.'
-        : 'Blikkvaktene fant deg. Du fortsetter fra siste lagringspunkt med tre nye liv.',
+        ? tr('Roborock tok deg. Prøv å hoppe over den eller smett unna. Du fortsetter fra siste lagringspunkt med tre nye liv.', "The robot vacuum caught you. Try jumping over it or slipping past. You’ll restart at the last checkpoint with three lives.")
+        : tr('Blikkvaktene fant deg. Du fortsetter fra siste lagringspunkt med tre nye liv.', "The tin guards found you. You’ll restart at the last checkpoint with three lives."),
       chapter: storyScenes[campaign.state.chapter].chapter,
       progress: chapterProgress(campaign.state.chapter),
       illustration: quest.caughtByVacuum ? 'robot' : 'key',
-      primary: { label: 'Prøv igjen', run: checkpointReturn },
+      primary: { label: tr('Prøv igjen', "Try again"), run: checkpointReturn },
       free: chooseToy,
     })
   }
@@ -651,14 +657,14 @@ async function boot() {
       type: 'pause',
       title: 'Pause',
       description: exploring
-        ? 'Velg en annen leke, eller gå tilbake til historien.'
+        ? tr('Velg en annen leke, eller gå tilbake til historien.', "Choose another toy or go back to the story.")
         : campaign.state.chapter === 'keys'
-          ? `Du har funnet ${quest.score} av 3 nøkler.`
+          ? tr(`Du har funnet ${quest.score} av 3 nøkler.`, `You found ${quest.score} of 3 keys.`)
           : scene.title,
-      chapter: exploring ? 'Fri utforsking' : scene.chapter,
+      chapter: exploring ? tr('Fri utforsking', "Free exploration") : scene.chapter,
       progress: exploring ? undefined : chapterProgress(campaign.state.chapter),
-      primary: { label: 'Fortsett', run: resume },
-      free: exploring && choice ? { label: 'Bytt leke eller sted', run: openStudio } : chooseToy,
+      primary: { label: tr('Fortsett', "Continue"), run: resume },
+      free: exploring && choice ? { label: tr('Bytt leke eller sted', "Change toy or location"), run: openStudio } : chooseToy,
       restart: exploring ? undefined : restart,
       returnToCheckpoint: checkpointReturn,
       story: exploring || campaign.isReplay ? rejoinStory : undefined,
@@ -715,9 +721,9 @@ async function boot() {
     stop()
     ui.show({
       type: 'error',
-      title: 'Grafikken ble avbrutt',
-      description: 'Last inn spillet på nytt for å fortsette.',
-      primary: { label: 'Last på nytt', run: () => location.reload() },
+      title: tr('Grafikken ble avbrutt', "Graphics interrupted"),
+      description: tr('Last inn spillet på nytt for å fortsette.', "Reload the game to continue."),
+      primary: { label: tr('Last på nytt', "Reload"), run: () => location.reload() },
     })
   })
   mountStory(true)
@@ -730,8 +736,8 @@ boot().catch((error) => {
   console.error(error)
   ui.show({
     type: 'error',
-    title: 'Kunne ikke laste huset',
-    description: 'Sjekk at nettleseren støtter WebGL 2.',
-    primary: { label: 'Prøv igjen', run: () => location.reload() },
+    title: tr('Kunne ikke laste huset', "Couldn’t load the house"),
+    description: tr('Sjekk at nettleseren støtter WebGL 2.', "Check that your browser supports WebGL 2."),
+    primary: { label: tr('Prøv igjen', "Try again"), run: () => location.reload() },
   })
 })

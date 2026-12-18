@@ -40,7 +40,7 @@ test('a hop from the worktop starts the pipe ride and lands on the downstairs to
     player.mini = mini
     player.reset(2.59, 0.914, -6.935)
     let beat = ride.update(dt, 0, player, input)
-    assert.match(beat.hint, /sluket/)
+    assert.match(beat.hint, /drain/)
     assert.equal(beat.lock, undefined)
     let frame = 1
     for (; frame < 180 && !beat.lock; frame++) {
@@ -67,8 +67,8 @@ test('a hop from the worktop starts the pipe ride and lands on the downstairs to
     }
     assert.ok(views.has('pipe'))
     assert.deepEqual(cues, ['drainDive', 'collect', 'splash'])
-    assert.match(beat.message!, /doen/)
-    assert.match(beat.message!, /én boble/)
+    assert.match(beat.message!, /toilet/)
+    assert.match(beat.message!, /one bubble/)
     assert.equal(beat.lock, undefined)
     assert.equal(ride.view(camera), undefined)
     assert.ok(beat.warp)
@@ -91,10 +91,10 @@ test('the drain action requires free exploration and resets cleanly when leaving
   player.reset(2.64, 0.737, -6.74)
   assert.equal(ride.update(dt, 0, player, { ...input, active: false, action: true }).lock, undefined)
   assert.equal(ride.view(camera), undefined)
-  assert.match(ride.update(dt, 0, player, input).prompt!, /Hopp i sluket/)
+  assert.match(ride.update(dt, 0, player, input).prompt!, /Jump into the drain/)
   assert.equal(ride.update(dt, 0, player, { ...input, action: true }).lock, true)
   ride.reset()
   assert.equal(ride.view(camera), undefined)
   assert.equal(world.getObjectByName('Toilet splash')?.visible, false)
-  assert.match(ride.update(dt, 0, player, input).prompt!, /Hopp i sluket/)
+  assert.match(ride.update(dt, 0, player, input).prompt!, /Jump into the drain/)
 })

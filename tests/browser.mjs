@@ -6,12 +6,13 @@ import { launch } from './chromium.mjs'
 import { build, preview } from 'vite'
 import { desktopTour, touchTour, v12Tour } from './playtour.mjs'
 
+const localeOnly = process.env.HOUSEMOUSE_LOCALE_ONLY === '1'
 const walkOnly = process.env.HOUSEMOUSE_WALK_ONLY === '1'
 const scenesOnly = process.env.HOUSEMOUSE_SCENES_ONLY === '1'
 const v12TourOnly = process.env.HOUSEMOUSE_TOUR_V12 === '1'
 const tourOnly = v12TourOnly || process.env.HOUSEMOUSE_TOUR_ONLY === '1'
 
-async function checkHouse(browser) {
+async function checkHouse(browser, url) {
   const bundle = await build({
     configFile: false,
     resolve: { dedupe: ['three'] },
@@ -23,6 +24,14 @@ async function checkHouse(browser) {
   })
   const page = await browser.newPage()
   try {
+    // The bundled fixture also renders localized story beats. Use a blank
+    // page on the game origin so it reads the same locale as its assertions.
+    const fixtureUrl = new URL('fixture.html', url).href
+    await page.route(fixtureUrl, (route) =>
+      route.fulfill({ contentType: 'text/html', body: '<!doctype html><title>Story fixture</title>' }),
+    )
+    await page.goto(fixtureUrl)
+    await page.evaluate(() => localStorage.setItem('housemouse.language', 'nb'))
     await page.addScriptTag({ content: (Array.isArray(bundle) ? bundle[0] : bundle).output[0].code })
     const { boxes } = JSON.parse(readFileSync('dist/house.json', 'utf8'))
     if (!walkOnly) checkFurnishedRoutes(await page.evaluate((input) => HouseTest.layout(input), boxes))
@@ -188,12 +197,7 @@ async function desktop(page, story) {
       .filter({ hasText: `${count} av 3` })
       .waitFor()
   }
-  await page.keyboard.down('a')
-  try {
-    await page.locator('#prompt').filter({ hasText: 'Bank langt' }).waitFor()
-  } finally {
-    await page.keyboard.up('a')
-  }
+  await page.locator('#prompt').filter({ hasText: 'Bank langt' }).waitFor()
   await page.keyboard.press('e')
   await page
     .locator('#menu[data-state=intro] #menu-title')
@@ -294,6 +298,44 @@ async function desktop(page, story) {
   }
   await holdKey(page, 'ArrowUp', 125)
   await shot(page, 'under-stairs')
+}
+
+async function checkOpeningLanguage(page, touch) {
+  const method = touch ? 'tap' : 'click'
+  assert.equal(await page.locator('html').getAttribute('lang'), 'en')
+  assert.match(await page.locator('#play').innerText(), /Play/i)
+
+  if (!touch) {
+    const changeLanguage = async (code) => {
+      await page.locator('#game-language').selectOption(code)
+      await page.locator(`html[lang="${code}"] #menu #play:enabled`).waitFor()
+      assert.equal(await page.evaluate(() => localStorage.getItem('housemouse.language')), code)
+    }
+    await changeLanguage('nb')
+    assert.match(await page.locator('#play').innerText(), /Spill/i)
+    await page.reload()
+    await page.locator('html[lang=nb] #menu #play:enabled').waitFor()
+    await changeLanguage('en')
+  }
+
+  await startStory(page, 'opening', method)
+  const hint = page.locator('#hint')
+  await hint.filter({ hasText: touch ? 'Tap the gold button three times' : 'Press E three times' }).waitFor()
+  const knock = async (label) => {
+    if (touch) {
+      await page.getByRole('button', { name: label, exact: true }).tap()
+    } else {
+      await page.locator('#prompt').filter({ hasText: label }).waitFor()
+      await page.keyboard.press('e')
+    }
+  }
+  await knock('Short knock')
+  await hint.filter({ hasText: '1 of 3' }).waitFor()
+  await knock('Short knock')
+  await hint.filter({ hasText: '2 of 3' }).waitFor()
+  await knock('Long knock')
+  await page.locator('#menu[data-state=intro] #menu-title').filter({ hasText: /piano/i }).waitFor()
+  console.log(`English opening and ${touch ? 'touch knocks' : 'language switch and keyboard knocks'} passed`)
 }
 
 async function mobile(page, story) {
@@ -414,7 +456,7 @@ try {
   const url = `http://127.0.0.1:${server.httpServer.address().port}/`
   browser = await launch()
   console.log('Chromium', browser.version())
-  const story = tourOnly ? undefined : await checkHouse(browser)
+  const story = tourOnly || localeOnly ? undefined : await checkHouse(browser, url)
   const desktopViewport = { viewport: { width: 1365, height: 768 } }
   const tourCases = v12TourOnly
     ? [[v12Tour, { viewport: { width: 800, height: 450 } }]]
@@ -448,9 +490,13 @@ try {
         [desktop, desktopViewport],
         [mobile, { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true }],
       ]
+  const localeCases = [
+    [(page) => checkOpeningLanguage(page, false), desktopViewport, 'en'],
+    [(page) => checkOpeningLanguage(page, true), { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true }, 'en'],
+  ]
   const tourFailures = []
-  const selectedCases = tourOnly ? tourCases : walkOnly ? [] : cases
-  for (const [run, options] of selectedCases) {
+  const selectedCases = localeOnly ? localeCases : tourOnly ? tourCases : walkOnly ? [] : [...cases, ...localeCases]
+  for (const [run, options, locale = 'nb'] of selectedCases) {
     const context = await browser.newContext({ ...options, deviceScaleFactor: 1 })
     try {
       const page = await context.newPage()
@@ -464,14 +510,15 @@ try {
           recordError(msg.text())
         }
       })
-      await page.addInitScript(() => {
+      await page.addInitScript((code) => {
+        if (code === 'nb') localStorage.setItem('housemouse.language', code)
         window.notesPlayed = 0
         const start = AudioScheduledSourceNode.prototype.start
         AudioScheduledSourceNode.prototype.start = function (...args) {
           window.notesPlayed++
           return start.apply(this, args)
         }
-      })
+      }, locale)
       await page.goto(url)
       await page.locator('#menu #play:enabled').waitFor()
       await page.evaluate(() => document.fonts.ready.then(() => true))
@@ -494,7 +541,7 @@ try {
     for (const error of tourFailures) console.error(error)
     assert.equal(tourFailures.length, 0, 'Visual tour checks failed')
     console.log(v12TourOnly ? 'Build 12 tour passed' : 'Desktop and touch tour passed')
-  } else if (!walkOnly)
+  } else if (!walkOnly && !localeOnly)
     console.log(scenesOnly ? 'Desktop and landscape scenes captured' : 'Desktop and touch checks passed')
 } finally {
   try {

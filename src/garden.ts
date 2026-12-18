@@ -1,3 +1,4 @@
+import { tr } from './i18n.ts'
 import * as T from 'three'
 import type { ChapterFactory, Frame, Spawn } from './chapter.ts'
 
@@ -816,15 +817,15 @@ export const garden: ChapterFactory = ({ root, solids, ladders, audio }) => {
         catapult = undefined
         birdAt(...perch, 1.18, time, 0)
         if (player.y < deck - 0.42) {
-          return { hint: 'Skjæra hjelper deg opp igjen.', warp: nestEntry }
+          return { hint: tr('Skjæra hjelper deg opp igjen.', 'The magpie helps you back up.'), warp: nestEntry }
         }
         const spoonStep = step === 2
         const goal = spoonStep ? spoonAt : cradleAt
-        const hint = spoonStep ? 'Se hva skjæra har samlet i reiret.' : 'Finn vugga under den gylne tonen.'
+        const hint = spoonStep ? tr('Se hva skjæra har samlet i reiret.', 'See what the magpie has collected in the nest.') : tr('Finn vugga under den gylne tonen.', 'Find the cradle beneath the golden note.')
         const prompt = reachable(frame, goal, spoonStep ? 0.12 : 0.15)
           ? spoonStep
-            ? 'Undersøk teskjea'
-            : 'Løft vugga forsiktig'
+            ? tr('Undersøk teskjea', 'Examine the teaspoon')
+            : tr('Løft vugga forsiktig', 'Lift the cradle gently')
           : undefined
         if (prompt && frame.action) {
           if (spoonStep) {
@@ -834,7 +835,10 @@ export const garden: ChapterFactory = ({ root, solids, ladders, audio }) => {
               goal,
               next: 3,
               usedAction: true,
-              message: 'En helt vanlig teskje. Piratene ville kalt den en spade.',
+              message: tr(
+                'En helt vanlig teskje. Piratene ville kalt den en spade.',
+                'An ordinary teaspoon. The pirates would call it a shovel.',
+              ),
             }
           }
           audio.piano(79)
@@ -844,7 +848,10 @@ export const garden: ChapterFactory = ({ root, solids, ladders, audio }) => {
             goal,
             done: true,
             usedAction: true,
-            message: 'En bitteliten blikkvakt sover. Over vugga svever den siste tonen.',
+            message: tr(
+              'En bitteliten blikkvakt sover. Over vugga svever den siste tonen.',
+              'A tiny tin guard is asleep. The final note floats above the cradle.',
+            ),
           }
         }
         return { hint, goal, prompt }
@@ -864,7 +871,7 @@ export const garden: ChapterFactory = ({ root, solids, ladders, audio }) => {
           birdAt(carry.x, carry.y, carry.z, aim(forward.x, forward.z), time, 0.42 + 0.58 * u, -u * 0.16)
           swoop.lift.getPoint(0, oldPosition)
           return {
-            hint: 'Der kommer skjæra!',
+            hint: tr('Der kommer skjæra!', 'Here comes the magpie!'),
             lock: true,
             hideHands: true,
             warp: poseAt(frame, oldPosition, Math.PI, T.MathUtils.lerp(frame.camera.rotation.x, 0.22, 0.065)),
@@ -887,10 +894,10 @@ export const garden: ChapterFactory = ({ root, solids, ladders, audio }) => {
         if (u === 1) {
           swoop = undefined
           audio.play('land')
-          return { hint: 'Trygt i reiret.', next: 2, warp: nestEntry }
+          return { hint: tr('Trygt i reiret.', 'Safe in the nest.'), next: 2, warp: nestEntry }
         }
         return {
-          hint: 'Hold godt fast! Skjæra flyr mot epletreet.',
+          hint: tr('Hold godt fast! Skjæra flyr mot epletreet.', 'Hold tight! The magpie is flying to the apple tree.'),
           lock: true,
           hideHands: true,
           warp: poseAt(frame, carry, yaw, T.MathUtils.lerp(frame.camera.rotation.x, -0.13, 0.035)),
@@ -913,13 +920,16 @@ export const garden: ChapterFactory = ({ root, solids, ladders, audio }) => {
           const load = smooth((time - catapult.loaded) / 0.49)
           arm.rotation.x = -0.2 + 0.49 * load
           coil.scale.y = 0.089 - 0.045 * load
-          const prompt = load === 1 ? 'Slipp strikken' : undefined
+          const prompt = load === 1 ? tr('Slipp strikken', 'Release the rubber band') : undefined
           if (prompt && frame.action) {
             catapult.released = time
             audio.play('fire')
           }
           return {
-            hint: 'Strikken spennes. Katapulten peker mot reiret.',
+            hint: tr(
+              'Strikken spennes. Katapulten peker mot reiret.',
+              'The rubber band pulls taut. The catapult aims at the nest.',
+            ),
             prompt,
             lock: true,
             hideHands: true,
@@ -939,10 +949,13 @@ export const garden: ChapterFactory = ({ root, solids, ladders, audio }) => {
         if (t === 1) {
           catapult = undefined
           audio.play('land')
-          return { hint: 'Katapulten traff! Du er i reiret.', next: 2, warp: nestEntry }
+          return { hint: tr(
+            'Katapulten traff! Du er i reiret.',
+            'The catapult hit its mark! You’re in the nest.',
+          ), next: 2, warp: nestEntry }
         }
         return {
-          hint: 'Over greinene og rett i reiret.',
+          hint: tr('Over greinene og rett i reiret.', 'Over the branches and straight into the nest.'),
           lock: true,
           hideHands: true,
           warp: poseAt(frame, carry, launcherYaw, T.MathUtils.lerp(frame.camera.rotation.x, -0.15, 0.038)),
@@ -950,11 +963,11 @@ export const garden: ChapterFactory = ({ root, solids, ladders, audio }) => {
       }
       if (player.y >= deck - 0.01 && player.grounded && Math.hypot(player.x - 2.65, player.z - 8.16) < 0.51) {
         audio.play('collect')
-        return { hint: 'Helt opp på egen labb!', next: 2 }
+        return { hint: tr('Helt opp på egen labb!', 'You made it up on your own!'), next: 2 }
       }
       if (player.y > 0.27 && player.z > 7.83) {
         const goal: Point = player.y < 0.51 ? [2.96, 0.49, 8.247] : [2.84, 1.075, 8.473]
-        return { hint: 'Følg taustigene fra grein til grein.', goal }
+        return { hint: tr('Følg taustigene fra grein til grein.', 'Follow the rope ladders from branch to branch.'), goal }
       }
       const nearSpring = distance(frame, springAt) < 0.47
       const nearLadder = distance(frame, firstRung) < 0.58
@@ -962,17 +975,26 @@ export const garden: ChapterFactory = ({ root, solids, ladders, audio }) => {
         if (frame.action) {
           catapult = { loaded: time }
           audio.play('click')
-          return { hint: 'Du setter deg i katapulten.', lock: true, hideHands: true, usedAction: true }
+          return { hint: tr(
+            'Du setter deg i katapulten.',
+            'You climb into the catapult.',
+          ), lock: true, hideHands: true, usedAction: true }
         }
-        return { hint: 'Katapulten peker mot reiret.', goal: springAt, prompt: 'Sett deg i strikkatapulten' }
+        return { hint: tr('Katapulten peker mot reiret.', 'The catapult points toward the nest.'), goal: springAt, prompt: tr('Sett deg i strikkatapulten', 'Climb into the catapult') }
       }
       if (nearLadder) {
-        return { hint: 'Gå mot taustigen og klatre fra grein til grein.', goal: firstRung }
+        return { hint: tr(
+          'Gå mot taustigen og klatre fra grein til grein.',
+          'Go to the rope ladder and climb from branch to branch.',
+        ), goal: firstRung }
       }
       if (step === 1) {
-        const hint = 'Prøv solflekken, strikkatapulten eller taustigene ved epletreet.'
+        const hint = tr(
+          'Prøv solflekken, strikkatapulten eller taustigene ved epletreet.',
+          'Try the sunny patch, the catapult, or the rope ladders by the apple tree.',
+        )
         const goal = nearSpring ? springAt : sunlightAt
-        const prompt = reachable(frame, sunlightAt, 0.23) ? 'Hold sabelen opp mot sola' : undefined
+        const prompt = reachable(frame, sunlightAt, 0.23) ? tr('Hold sabelen opp mot sola', 'Hold the sword up to the sun') : undefined
         if (prompt && frame.action) {
           launch(frame)
           return {
@@ -980,7 +1002,10 @@ export const garden: ChapterFactory = ({ root, solids, ladders, audio }) => {
             lock: true,
             hideHands: true,
             usedAction: true,
-            message: 'Sabelen blinker. Vingeslagene kommer nærmere!',
+            message: tr(
+              'Sabelen blinker. Vingeslagene kommer nærmere!',
+              'The sword flashes. The beating wings are getting closer!',
+            ),
           }
         }
         return { hint, goal, prompt }
@@ -990,19 +1015,22 @@ export const garden: ChapterFactory = ({ root, solids, ladders, audio }) => {
       const goal = player.z < 3.89 ? trail : player.z < 5.12 ? crossing : nearSpring ? springAt : sabreAt
       const hint =
         player.z < 3.89
-          ? 'Følg bladene gjennom terrassedøra og ut på plenen.'
+          ? tr('Følg bladene gjennom terrassedøra og ut på plenen.', 'Follow the leaves through the patio door onto the lawn.')
           : nearSpring
-            ? 'Katapulten kan skyte deg opp til reiret.'
-            : 'Hopp over bekken på steinene. Det blinker ved blomsten på den andre siden.'
+            ? tr('Katapulten kan skyte deg opp til reiret.', 'The catapult can launch you up to the nest.')
+            : tr(
+              'Hopp over bekken på steinene. Det blinker ved blomsten på den andre siden.',
+              'Jump across the stream on the stones. Something glints by the flower on the other side.',
+            )
       if (ladybirdStart === undefined && reachable(frame, ladybirdAt, 0.148)) {
         if (frame.action) {
           ladybirdStart = time
           audio.piano(91)
-          return { hint, goal, usedAction: true, message: 'Marihøna viser veien over bekken.' }
+          return { hint, goal, usedAction: true, message: tr('Marihøna viser veien over bekken.', 'The ladybug shows you the way across the stream.') }
         }
-        return { hint, goal, prompt: 'Følg marihøna' }
+        return { hint, goal, prompt: tr('Følg marihøna', 'Follow the ladybug') }
       }
-      const prompt = reachable(frame, sabreAt, 0.155) ? 'Plukk opp sabelen' : undefined
+      const prompt = reachable(frame, sabreAt, 0.155) ? tr('Plukk opp sabelen', 'Pick up the sword') : undefined
       if (prompt && frame.action) {
         audio.play('pickup')
         return {
@@ -1010,7 +1038,10 @@ export const garden: ChapterFactory = ({ root, solids, ladders, audio }) => {
           goal,
           next: 1,
           usedAction: true,
-          message: 'En blank lekesabel! Kanskje skjæra legger merke til den.',
+          message: tr(
+            'En blank lekesabel! Kanskje skjæra legger merke til den.',
+            'A shiny toy sword! Maybe the magpie will notice it.',
+          ),
         }
       }
       return { hint, goal, prompt }

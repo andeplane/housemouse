@@ -1,3 +1,4 @@
+import { tr } from './i18n.ts'
 import * as T from 'three'
 import { catalogue, positionItem } from '../house/collection/catalog.ts'
 import { deckHeight, downstairs, upstairs, Sweep, VacuumDeck } from './sweep.ts'
@@ -236,19 +237,25 @@ export function storyVacuum(scene: T.Scene, sound: Sound, texture: T.Texture, so
       warning = hazardous && !route.retreating && distance < 0.74 && player.y < y + 0.1
       lamp.intensity = warning ? 0.08 + 0.04 * Math.sin(15 * age) : active ? 0.015 : 0
       const contact = hazardous && route.bump(player)
-      let message = riding && !wasRiding ? 'Skyss med Roborock! Gå eller hopp av når du vil.' : undefined
+      let message = riding && !wasRiding ? tr('Skyss med Roborock! Gå eller hopp av når du vil.', 'Catch a ride on Roborock! Walk or jump off whenever you like.') : undefined
       let usedAction = false
       prompt = ''
       if (active && route.canOfferCrumbs && nearby(player, crumbs.position)) {
-        prompt = 'Lok Roborock med smuler'
+        prompt = tr('Lok Roborock med smuler', 'Lure Roborock with crumbs')
         if (action && route.offerCrumbs()) {
-          message = 'Smulene er klare. Roborock svinger innom på neste runde.'
+          message = tr(
+            'Smulene er klare. Roborock svinger innom på neste runde.',
+            'The crumbs are ready. Roborock will stop by on its next round.',
+          )
           usedAction = true
         }
       } else if (active && route.canOfferSock && nearby(player, sock.position)) {
-        prompt = 'Mat Roborock med sokken'
+        prompt = tr('Mat Roborock med sokken', 'Feed the sock to Roborock')
         if (action && route.offerSock()) {
-          message = 'Sokken ligger klar. Den får Roborock til å stoppe litt.'
+          message = tr(
+            'Sokken ligger klar. Den får Roborock til å stoppe litt.',
+            'The sock is ready. It’ll make Roborock stop for a bit.',
+          )
           usedAction = true
         }
       }

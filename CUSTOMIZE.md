@@ -13,13 +13,13 @@ npm ci
 npm run dev
 ```
 
-Try a small edit before changing the house. In the `places` array in [src/exploration.ts](src/exploration.ts), replace the **Pianoet** entry with this row.
+Try a small edit before changing the house. In the `places` array in [src/exploration.ts](src/exploration.ts), replace the **Piano** entry with this row.
 
 ```ts
-['Ved pianoet', 0.491, 0.766, -4.312, 0.25, -0.5],
+[tr('Ved pianoet', 'By the piano'), 0.491, 0.766, -4.312, 0.25, -0.5],
 ```
 
-Reload and choose **Fri utforsking**, **Ved pianoet**, then **Utforsk!**. The destination has a new label and the starting view turns by 0.25 radians. The player’s starting position stays the same.
+Reload and choose **Free exploration**, **By the piano**, then **Explore!**. The destination has a new label and the starting view turns by 0.25 radians. The player’s starting position stays the same.
 
 ## 2. Film a room and give Astra the references
 

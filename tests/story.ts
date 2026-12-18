@@ -265,9 +265,11 @@ export function walkStory(boxes: number[][]) {
   function openDoor() {
     mount()
     check(!story.replay('garden'), 'The garden was unlocked before the story started')
-    actAt([1.048, 0, -5.886], /Bank kort/)
+    check(/Trykk E tre ganger/.test(beat.hint), 'The first objective does not say how to knock')
     act(/Bank kort/)
-    actAt([1.193, 0, -5.886], /Bank langt/)
+    act(/Bank kort/)
+    check(/2 av 3/.test(beat.hint), 'The knock progress does not reflect the two short knocks')
+    act(/Bank langt/)
     waitFor(() => story.state.step === 1, 'the concealed door to open')
     reload()
     walk(1.108, -5.683)

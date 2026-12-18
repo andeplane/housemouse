@@ -1,3 +1,4 @@
+import { tr } from './i18n.ts'
 import * as T from 'three'
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
 import type { Beat, ChapterFactory, Frame, Spawn } from './chapter.ts'
@@ -734,26 +735,26 @@ export const bath: ChapterFactory = (stage) => {
 
     switch (step) {
       case 0: {
-        beat = { hint: 'Vakta har gjemt seg i såpekoppen. Sett proppen i sluket!', goal: drain }
+        beat = { hint: tr('Vakta har gjemt seg i såpekoppen. Sett proppen i sluket!', 'The guard is hiding in the soap dish. Put the plug in the drain!'), goal: drain }
         if (at(drain, 0.185)) {
-          beat.prompt = 'Sett i proppen'
+          beat.prompt = tr('Sett i proppen', 'Put in the plug')
           if (action) {
             audio.play('land')
             beat.next = 1
-            beat.message = 'Plopp! Nå holder karet tett.'
+            beat.message = tr('Plopp! Nå holder karet tett.', 'Pop! The tub will hold water now.')
           }
         }
         break
       }
       case 1: {
-        beat = { hint: 'Finn snora ved den andre enden av karet.', goal: tap }
+        beat = { hint: tr('Finn snora ved den andre enden av karet.', 'Find the pull cord at the other end of the tub.'), goal: tap }
         if (at(tap, 0.16, 0.21)) {
-          beat.prompt = 'Dra i snora til krana'
+          beat.prompt = tr('Dra i snora til krana', 'Pull the faucet cord')
           if (action) {
             running = true
             audio.play('click')
             beat.next = 2
-            beat.message = 'Der kom fossen! Se etter den gule anda.'
+            beat.message = tr('Der kom fossen! Se etter den gule anda.', 'Here comes the water! Look for the yellow duck.')
           }
         }
         break
@@ -766,20 +767,20 @@ export const bath: ChapterFactory = (stage) => {
         const nearTap = at(handle, 0.16) && (!nearSeat || distance(player, handle) < distance(player, seat))
         beat = {
           hint: afloat
-            ? 'Gå bort til den gule anda og hopp om bord.'
+            ? tr('Gå bort til den gule anda og hopp om bord.', 'Go to the yellow duck and jump aboard.')
             : running
-              ? 'Vannet stiger. Det løfter snart den gule anda.'
-              : 'Åpne krana igjen for å løfte anda.',
+              ? tr('Vannet stiger. Det løfter snart den gule anda.', 'The water is rising. The yellow duck will float soon.')
+              : tr('Åpne krana igjen for å løfte anda.', 'Turn the faucet back on to lift the duck.'),
           goal: afloat ? seat : running ? undefined : handle,
         }
         if (nearTap) {
-          beat.prompt = running ? 'Steng krana' : 'Åpne krana'
+          beat.prompt = running ? tr('Steng krana', 'Turn off the faucet') : tr('Åpne krana', 'Turn on the faucet')
           if (action) {
             running = !running
             audio.play('click')
           }
         } else if (nearSeat) {
-          beat.prompt = 'Hopp om bord på anda'
+          beat.prompt = tr('Hopp om bord på anda', 'Jump aboard the duck')
           if (action) {
             audio.play('jump')
             beat.next = 3
@@ -797,20 +798,20 @@ export const bath: ChapterFactory = (stage) => {
           Math.abs(boardingX - berth[0]) < 0.217
         beat = {
           hint: close
-            ? 'Såpekoppen er innen rekkevidde!'
+            ? tr('Såpekoppen er innen rekkevidde!', 'The soap dish is within reach!')
             : bump > 0
-              ? 'Bøy av rundt korkene. Anda tåler en liten dult!'
+              ? tr('Bøy av rundt korkene. Anda tåler en liten dult!', 'Steer around the corks. The duck can take a bump!')
               : touch
-                ? 'Styr med spaken. Sprut vann for å ta igjen såpekoppen!'
-                : 'Styr med A og D. Sprut vann for å ta igjen såpekoppen!',
+                ? tr('Styr med spaken. Sprut vann for å ta igjen såpekoppen!', 'Steer with the stick and squirt water to catch the soap dish!')
+                : tr('Styr med A og D. Sprut vann for å ta igjen såpekoppen!', 'Steer with A and D and squirt water to catch the soap dish!'),
           goal: [berth[0], level + 0.047, guardZ],
-          prompt: close ? 'Grip såpekoppen' : 'Sprut vann',
+          prompt: close ? tr('Grip såpekoppen', 'Grab the soap dish') : tr('Sprut vann', 'Squirt water'),
         }
         if (action && close) {
           running = false
           beat.next = 4
           audio.play('pickup')
-          beat.message = 'Vakta løfter fram noe som lyser.'
+          beat.message = tr('Vakta løfter fram noe som lyser.', 'The guard holds up something glowing.')
         } else {
           if (action) {
             spray = 0.42
@@ -840,11 +841,11 @@ export const bath: ChapterFactory = (stage) => {
       }
       case 4: {
         beat = {
-          hint: 'Blikkvakta rekker deg det lysende byltet.',
+          hint: tr('Blikkvakta rekker deg det lysende byltet.', 'The tin guard holds the glowing bundle out to you.'),
           goal: [berth[0], level + 0.105, guardZ],
         }
         if (swoop === 0) {
-          beat.prompt = 'Ta imot byltet'
+          beat.prompt = tr('Ta imot byltet', 'Take the bundle')
           if (action) {
             swoop = Math.max(dt, 0.001)
             audio.play('pickup')
@@ -855,21 +856,21 @@ export const bath: ChapterFactory = (stage) => {
           if (before < 1.06 && swoop >= 1.06) audio.play('stun')
           if (swoop >= 2.12) {
             beat.next = 5
-            beat.message = 'Skjæra tok byltet! «Mer såpe,» sier vakta. «Vi må se hvor den flyr.»'
+            beat.message = tr('Skjæra tok byltet! «Mer såpe,» sier vakta. «Vi må se hvor den flyr.»', 'The magpie took the bundle! “More soap,” says the guard. “We need to see where it goes.”')
           }
         }
         break
       }
       case 5: {
         const tray: Point = [soap[0], level, soap[2]]
-        beat = { hint: 'Finn det rosa såpestykket på flåten.', goal: tray }
+        beat = { hint: tr('Finn det rosa såpestykket på flåten.', 'Find the pink bar of soap on the raft.'), goal: tray }
         if (at(tray, 0.14, 0.13)) {
-          beat.prompt = 'Vipp såpa i vannet'
+          beat.prompt = tr('Vipp såpa i vannet', 'Tip the soap into the water')
           if (action) {
             pop = 0.7
             audio.play('jump')
             beat.next = 6
-            beat.message = 'Boblene bærer! Hopp fra boble til boble.'
+            beat.message = tr('Boblene bærer! Hopp fra boble til boble.', 'The bubbles can hold you! Jump from one to the next.')
           }
         }
         break
@@ -881,17 +882,17 @@ export const bath: ChapterFactory = (stage) => {
         const underBubble = player.y + player.eyeHeight < target[1] && distance(player, target) < 0.067
         beat = {
           hint: underBubble
-            ? 'Ta et lite steg tilbake og hopp opp på bobla fra siden.'
-            : 'Hopp opp de tre store boblene.',
+            ? tr('Ta et lite steg tilbake og hopp opp på bobla fra siden.', 'Step back a little and jump onto the bubble from the side.')
+            : tr('Hopp opp de tre store boblene.', 'Jump up the three big bubbles.'),
           goal: target,
         }
         if (at(top, 0.069, 0.027) && player.y >= top[1] - 0.01) {
-          beat.prompt = 'Rist ut resten av såpa'
+          beat.prompt = tr('Rist ut resten av såpa', 'Shake out the rest of the soap')
           if (action) {
             pop = 0.9
             audio.play('collect')
             beat.next = 7
-            beat.message = 'Pip! Nå kan anda lette.'
+            beat.message = tr('Pip! Nå kan anda lette.', 'Squeak! The duck can take off now.')
           }
         } else if (hopped) {
           bouncing = ledges.findIndex((ledge) => at(ledge, 0.09, 0.055))
@@ -903,16 +904,16 @@ export const bath: ChapterFactory = (stage) => {
         break
       }
       case 7: {
-        beat = { hint: 'Bli med anda opp og se hvor skjæra ble av.', goal: liftOff }
+        beat = { hint: tr('Bli med anda opp og se hvor skjæra ble av.', 'Ride the duck up to see where the magpie went.'), goal: liftOff }
         if (lift > 0) {
           lift += dt
           if (lift >= 2.6) {
             beat.next = 8
-            beat.message = '«Skjæra fløy mot treet i hagen!» roper vakta.'
+            beat.message = tr('«Skjæra fløy mot treet i hagen!» roper vakta.', '“The magpie flew toward the tree in the garden!” shouts the guard.')
             audio.play('collect')
           }
         } else if (at(liftOff, 0.209, 0.17)) {
-          beat.prompt = 'Fly opp med anda'
+          beat.prompt = tr('Fly opp med anda', 'Fly up with the duck')
           if (action) {
             lift = Math.max(dt, 0.001)
             audio.play('jump')
@@ -922,11 +923,11 @@ export const bath: ChapterFactory = (stage) => {
       }
       case 8: {
         beat = {
-          hint: landing >= 3.25 ? 'Møt blikkvakta ved baderomsdøra.' : 'Skjæra er på vei mot hagen.',
+          hint: landing >= 3.25 ? tr('Møt blikkvakta ved baderomsdøra.', 'Meet the tin guard at the bathroom door.') : tr('Skjæra er på vei mot hagen.', 'The magpie is heading toward the garden.'),
           goal: landing >= 3.25 ? exit : undefined,
         }
         if (landing === 0) {
-          beat.prompt = 'La anda dale ned'
+          beat.prompt = tr('La anda dale ned', 'Bring the duck down')
           if (action) {
             landing = Math.max(dt, 0.001)
             audio.play('click')
@@ -935,7 +936,7 @@ export const bath: ChapterFactory = (stage) => {
           landing += dt
           if (landing >= 3.25) audio.play('land')
         } else if (at(exit, 0.24, 0.16)) {
-          beat.prompt = 'Følg skjæra til hagen'
+          beat.prompt = tr('Følg skjæra til hagen', 'Follow the magpie to the garden')
           if (action) {
             beat.done = true
             audio.play('pickup')
@@ -946,7 +947,7 @@ export const bath: ChapterFactory = (stage) => {
     }
 
     if (step < 8 && !rideActive && player.x < 3.789 && player.y < 3.16 && !player.climbing) {
-      beat.hint = 'Klatre opp taustigen på siden av badekaret.'
+      beat.hint = tr('Klatre opp taustigen på siden av badekaret.', 'Climb the rope ladder on the side of the bathtub.')
       beat.goal = distance(player, ropeBase) < 0.1 ? ropeTop : ropeBase
     }
     const nextStep = beat.next ?? step

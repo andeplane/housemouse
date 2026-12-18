@@ -1,3 +1,4 @@
+import { tr } from './i18n.ts'
 import './input.css'
 
 const gameKeys = new Set([
@@ -64,8 +65,8 @@ export class Controls {
     ui.innerHTML = `
       <div class="mg-stick" aria-hidden="true"><i></i></div>
       <div class="mg-look" aria-hidden="true" hidden></div>
-      ${button('jump', 'Hopp', '<path d="M16 21V5m-9 9 9-9 9 9M6 27h20"/>')}
-      ${button('fire', 'Skyt', '<circle cx="16" cy="16" r="10"/><path d="M16 2v7m0 14v7M2 16h7m14 0h7"/><circle cx="16" cy="16" r="1"/>')}`
+      ${button('jump', tr('Hopp', "Jump"), '<path d="M16 21V5m-9 9 9-9 9 9M6 27h20"/>')}
+      ${button('fire', tr('Skyt', "Fire"), '<circle cx="16" cy="16" r="10"/><path d="M16 2v7m0 14v7M2 16h7m14 0h7"/><circle cx="16" cy="16" r="1"/>')}`
     this.stick = ui.querySelector('.mg-stick')!
     this.marker = ui.querySelector('.mg-look')!
     this.jumpButton = ui.querySelector('.mg-jump')!

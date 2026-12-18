@@ -114,6 +114,19 @@ const modules = new Map([
   ],
 ])
 
+
+// Player-facing modules share the language helper. It has no game dependencies.
+modules.set('i18n.ts', [])
+modules.set('localize-markup.ts', ['./language-selector.css'])
+modules.set('language-selector.css', [])
+modules.get('main.ts').push('./localize-markup.ts')
+for (const file of [
+  'adventure.ts', 'bath.ts', 'cast.ts', 'drain.ts', 'exploration.ts', 'figures.ts',
+  'finale.ts', 'garden.ts', 'heat.ts', 'input.ts', 'kitchen.ts', 'localize-markup.ts', 'main.ts',
+  'morning.ts', 'opening.ts', 'pirates.ts', 'playthings.ts', 'shipplay.ts', 'storyui.ts',
+  'train.ts', 'tumble.ts', 'vacuum.ts',
+]) modules.get(file).push('./i18n.ts')
+
 function permitted(file, spec, typeOnly) {
   const allowed = modules.get(file)
   if (typeOnly && allowed.includes('type ' + spec)) return true

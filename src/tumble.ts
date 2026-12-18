@@ -1,3 +1,4 @@
+import { tr } from './i18n.ts'
 import * as T from 'three'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 import type { Box, Motor } from './movement.ts'
@@ -261,7 +262,7 @@ export function tumble(
         const speed = travel / dt
         velocity.set(0.235 + 0.25 * speed + 0.5 * Math.max(0, speed - 0.99), 0, (dz / dt) * 0.091)
         phase = 'sliding'
-      } else return nearby ? 'Dytt blomsterkoppen over kanten!' : ''
+      } else return nearby ? tr('Dytt blomsterkoppen over kanten!', 'Push the flowerpot over the edge!') : ''
     }
     const steps = Math.max(1, Math.ceil(dt * 120)),
       h = dt / steps
@@ -288,8 +289,8 @@ export function tumble(
       }
       return age < 2.25
         ? impact.y < 0.1
-          ? 'Knusende bra! Helt ned på gulvet!'
-          : 'Knusende bra! Prøv med fart neste gang.'
+          ? tr('Knusende bra! Helt ned på gulvet!', 'Smashing! All the way to the floor!')
+          : tr('Knusende bra! Prøv med fart neste gang.', 'Smashing! Try a running start next time.')
         : ''
     }
     return ''

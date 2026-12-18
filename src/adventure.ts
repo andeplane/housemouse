@@ -1,3 +1,4 @@
+import { tr } from './i18n.ts'
 import * as T from 'three'
 import { advance, newGame, type Mode } from '../rules/src/app/main.ts'
 import { key, blaster, robot, animateRobot } from './toys.ts'
@@ -155,7 +156,7 @@ export class Adventure {
   distractGuards(time: number) {
     if (this.section !== 'keys') return
     this.distractedUntil = time + 4
-    this.tell('Blikkvaktene hørte koppen!', 2)
+    this.tell(tr('Blikkvaktene hørte koppen!', 'The tin guards heard the cup!'), 2)
   }
 
   private tell(text: string, seconds = 2.05) {
@@ -170,7 +171,7 @@ export class Adventure {
     this.caughtByVacuum = vacuum && next.result === 'caught'
     this.audio.play('hit')
     this.tell(
-      vacuum ? 'Au! Hopp over Roborock eller smett unna!' : 'Hopp over vakta eller skyt en kork!',
+      vacuum ? tr('Au! Hopp over Roborock eller smett unna!', 'Ouch! Jump over Roborock or dodge it!') : tr('Hopp over vakta eller skyt en kork!', 'Jump over the guard or fire a cork!'),
       1.65,
     )
     return true
@@ -203,7 +204,7 @@ export class Adventure {
     if (hit) {
       hit.stunned = 5
       this.audio.play('stun')
-      this.tell('Blikkvakten tar en lur!', 1.1)
+      this.tell(tr('Blikkvakten tar en lur!', 'The tin guard is taking a nap!'), 1.1)
     }
     const muzzle = new T.Vector3(0.034, -0.029, -0.085)
       .applyQuaternion(camera.quaternion)
@@ -245,7 +246,7 @@ export class Adventure {
       this.run = advance(this.run, { type: 'pickup' })
       this.gun.visible = false
       this.audio.play('pickup')
-      this.tell(hint(mobile, 'Korkpistol! Klikk for å skyte.', 'Korkpistol! Trykk på siktet for å skyte.'))
+      this.tell(hint(mobile, tr('Korkpistol! Klikk for å skyte.', 'A cork gun! Click to fire.'), tr('Korkpistol! Trykk på siktet for å skyte.', 'A cork gun! Tap the crosshair to fire.')))
     }
     for (const [i, k] of this.keys.entries()) {
       if (!k.visible) continue
@@ -256,7 +257,7 @@ export class Adventure {
         this.run = advance(this.run, { type: 'key', index: i })
         if (this.score < 3) {
           this.audio.play('collect')
-          this.tell(this.score === 1 ? 'Kling! Nøkkelen vekket Roborock!' : 'Bare én nøkkel igjen!', 2.1)
+          this.tell(this.score === 1 ? tr('Kling! Nøkkelen vekket Roborock!', 'Clink! The key woke Roborock!') : tr('Bare én nøkkel igjen!', 'Just one key left!'), 2.1)
         } else this.audio.play('win')
       }
     }
@@ -305,7 +306,7 @@ export class Adventure {
       this.timeout > 0
         ? this.feedback
         : this.hasHealth && this.vacuum.warning
-          ? 'Roborock! Hopp eller smett unna!'
+          ? tr('Roborock! Hopp eller smett unna!', 'Roborock! Jump or dodge!')
           : ''
   }
 
@@ -317,49 +318,49 @@ export class Adventure {
     const first = this.keys.findIndex((k) => k.visible)
     if (first < 0) return [undefined, '']
     if (m.y > 2.4 || (m.y > 0.2 && x < 1 && d > 5.5 && d < 8.5)) {
-      return [m.y >= 2.5 ? [0.47, 2.56, -8.0] : [0.47, 0, -5.48], 'Ned trappa til kjøkkenet']
+      return [m.y >= 2.5 ? [0.47, 2.56, -8.0] : [0.47, 0, -5.48], tr('Ned trappa til kjøkkenet', 'Head downstairs to the kitchen')]
     }
     if (x < 1.99 && d > 5.57) {
       return [
         !this.armed ? pickup : [1.997, 0.06, -6.04],
-        !this.armed ? 'Gå bort til korkpistolen' : 'Inn i musehullet',
+        !this.armed ? tr('Gå bort til korkpistolen', 'Go to the cork gun') : tr('Inn i musehullet', 'Enter the mouse hole'),
       ]
     }
-    if (d < 5.56) return [[2.1, 0.06, -5.75], 'Finn musehullet ved kjøkkenet']
+    if (d < 5.56) return [[2.1, 0.06, -5.75], tr('Finn musehullet ved kjøkkenet', 'Find the mouse hole by the kitchen')]
     if (x < 2.95 && d < 6.13 && m.y < 0.1) {
-      if (d < 5.94) return [[2.1, 0.06, -6.04], 'Følg tunnelen']
-      if (first === 0) return [targets[0], 'Finn nøkkelen i veggen']
+      if (d < 5.94) return [[2.1, 0.06, -6.04], tr('Følg tunnelen', 'Follow the tunnel')]
+      if (first === 0) return [targets[0], tr('Finn nøkkelen i veggen', 'Find the key in the wall')]
       return [
         [3.045, 0.03, -6.04],
-        m.crouched || x > 2.9 ? 'Følg lysene' : hint(mobile, 'Hold Ctrl eller C for å krype', 'Gå rett fram'),
+        m.crouched || x > 2.9 ? tr('Følg lysene', 'Follow the lights') : hint(mobile, tr('Hold Ctrl eller C for å krype', 'Hold Ctrl or C to crouch'), tr('Gå rett fram', 'Go straight ahead')),
       ]
     }
-    if (first === 0) return [[2.873, 0.035, -6.04], 'Kryp inn under oppvaskmaskinen']
+    if (first === 0) return [[2.873, 0.035, -6.04], tr('Kryp inn under oppvaskmaskinen', 'Crawl under the dishwasher')]
     if (m.climbing && d > 7.2 && d < 7.5 && x > 2.85 && x < 3.1)
-      return [[2.812, 0.915, -7.35], 'Se opp og gå mot benken']
+      return [[2.812, 0.915, -7.35], tr('Se opp og gå mot benken', 'Look up and move toward the counter')]
     if (m.y > 0.85) {
-      if (first === 1) return [[3.03, 0.04, -6.24], 'Skapet under vasken']
-      if (x > 3.6) return [[3.02, 0.06, -7.35], 'Bruk stigen på motsatt side']
-      if (d > 6.015) return [[2.864, 0.97, -5.975], 'Balanser langs kanten av vasken']
-      return [targets[2], 'Nøkkelen ligger ved enden av benken']
+      if (first === 1) return [[3.03, 0.04, -6.24], tr('Skapet under vasken', 'The cabinet under the sink')]
+      if (x > 3.6) return [[3.02, 0.06, -7.35], tr('Bruk stigen på motsatt side', 'Use the ladder on the opposite side')]
+      if (d > 6.015) return [[2.864, 0.97, -5.975], tr('Balanser langs kanten av vasken', 'Balance along the rim of the sink')]
+      return [targets[2], tr('Nøkkelen ligger ved enden av benken', 'The key is at the end of the counter')]
     }
     if (first === 1) {
-      if (x > 3.24 && d > 6.35) return [[3.315, 0.06, -6.245], 'Gå rundt skapdøra']
-      if (d < 6.32 && x > 3.13) return [[3.045, 0.06, -6.26], 'Smett inn bak skapdøra']
+      if (x > 3.24 && d > 6.35) return [[3.315, 0.06, -6.245], tr('Gå rundt skapdøra', 'Go around the cabinet door')]
+      if (d < 6.32 && x > 3.13) return [[3.045, 0.06, -6.26], tr('Smett inn bak skapdøra', 'Slip behind the cabinet door')]
       if (d < 6.34)
         return [
           [3.035, 0.08, -6.5],
-          m.crouched && !mobile ? 'Slipp Ctrl eller C for å reise deg' : 'Inn bak skapdøra til venstre',
+          m.crouched && !mobile ? tr('Slipp Ctrl eller C for å reise deg', 'Release Ctrl or C to stand') : tr('Inn bak skapdøra til venstre', 'Go behind the cabinet door on the left'),
         ]
-      return [targets[1], m.y < 0.1 ? 'Hopp opp i skapet' : 'Finn nøkkelen i skapet']
+      return [targets[1], m.y < 0.1 ? tr('Hopp opp i skapet', 'Jump into the cabinet') : tr('Finn nøkkelen i skapet', 'Find the key in the cabinet')]
     }
     if (d < 6.95) {
-      if (x < 2.97 && d > 6.31) return [[3.043, 0.09, -6.47], 'Hopp ut på gulvet']
-      if (x < 3.23 && d > 6.32) return [[3.038, 0.07, -6.252], 'Ut samme vei']
-      if (x < 3.25) return [[3.355, 0.08, -6.247], 'Rund skapdøra']
-      return [[3.34, 0.06, -7.35], 'Følg lista til stigen']
+      if (x < 2.97 && d > 6.31) return [[3.043, 0.09, -6.47], tr('Hopp ut på gulvet', 'Jump down to the floor')]
+      if (x < 3.23 && d > 6.32) return [[3.038, 0.07, -6.252], tr('Ut samme vei', 'Go back the way you came')]
+      if (x < 3.25) return [[3.355, 0.08, -6.247], tr('Rund skapdøra', 'Go around the cabinet door')]
+      return [[3.34, 0.06, -7.35], tr('Følg lista til stigen', 'Follow the baseboard to the ladder')]
     }
-    if (Math.abs(d - 7.35) > 0.12) return [[3.1, 0.12, -7.35], 'Finn den turkise stigen ved vasken']
-    return [[2.812, 0.915, -7.35], 'Se opp og gå mot stigen']
+    if (Math.abs(d - 7.35) > 0.12) return [[3.1, 0.12, -7.35], tr('Finn den turkise stigen ved vasken', 'Find the turquoise ladder by the sink')]
+    return [[2.812, 0.915, -7.35], tr('Se opp og gå mot stigen', 'Look up and move toward the ladder')]
   }
 }

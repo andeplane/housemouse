@@ -1,26 +1,27 @@
+import { tr } from './i18n.ts'
 import * as T from 'three'
 import { catalogue, deckVisit, positionItem, shipBoardingRoute } from '../house/collection/catalog.ts'
 import type { Motor, Box, Ladder } from './movement.ts'
 import { BRICK_SCALE, figure, outfit, poseFigure } from './figures.ts'
 
 export const places = [
-  ['Kjøkkenbenken', 2.865, 0.915, -7.4, Math.PI, -0.08],
-  ['På dekk', ...deckVisit, Math.PI / 2 + 0.12, -0.12],
-  ['Milos rom', 3.07, 2.56, -8.96, 1.61, 1.12],
-  ['Serviseskapet', 2.603, 1.538, -6.13, Math.PI, -0.19],
-  ['Pianoet', 0.491, 0.766, -4.312, 0, -0.5],
-  ['Musegangen', 1.38, 0, -6.04, -Math.PI / 2, 0],
-  ['Trappetoppen', 0.5, 2.56, -8.22, Math.PI, -0.5],
-  ['Hagen', 2.55, -0.09, 5.08, Math.PI - 0.23, 0.15],
-  ['Godteskapet', 2.617, 2.029, -7.839, 0, -0.55],
-  ['Piratens skrivebord', 2.852, 3.3345, -10.466, -0.5, -0.13],
-  ['Ved den lille skuta', 3.595, 3.096, -10.405, -1.01, 0.015],
-  ['Bokhylla i gangen', 1.511, 0, -6.872, -1.57, 0.296],
-  ['Badet nede', 2.574, 0.006, -9.9, 0, 0.35],
-  ['Soverommet', 3.08, 2.56, -2.333, Math.PI, 0.35],
-  ['Gjesterommet', 1.32, 2.56, -12.965, 0, 0.35],
-  ['Dukkestua', 1.473, -0.09, 8.58, Math.PI, 0.26],
-  ['Terrassen', 2.32, -0.09, 2.54, -0.32, 0.47],
+  [tr('Kjøkkenbenken', "Kitchen counter"), 2.865, 0.915, -7.4, Math.PI, -0.08],
+  [tr('På dekk', "On deck"), ...deckVisit, Math.PI / 2 + 0.12, -0.12],
+  [tr('Milos rom', "Milo’s room"), 3.07, 2.56, -8.96, 1.61, 1.12],
+  [tr('Serviseskapet', "Dish cabinet"), 2.603, 1.538, -6.13, Math.PI, -0.19],
+  [tr('Pianoet', "Piano"), 0.491, 0.766, -4.312, 0, -0.5],
+  [tr('Musegangen', "Mouse tunnel"), 1.38, 0, -6.04, -Math.PI / 2, 0],
+  [tr('Trappetoppen', "Top of the stairs"), 0.5, 2.56, -8.22, Math.PI, -0.5],
+  [tr('Hagen', "Garden"), 2.55, -0.09, 5.08, Math.PI - 0.23, 0.15],
+  [tr('Godteskapet', "Candy cupboard"), 2.617, 2.029, -7.839, 0, -0.55],
+  [tr('Piratens skrivebord', "Pirate’s desk"), 2.852, 3.3345, -10.466, -0.5, -0.13],
+  [tr('Ved den lille skuta', "By the little ship"), 3.595, 3.096, -10.405, -1.01, 0.015],
+  [tr('Bokhylla i gangen', "Hallway bookshelf"), 1.511, 0, -6.872, -1.57, 0.296],
+  [tr('Badet nede', "Downstairs bathroom"), 2.574, 0.006, -9.9, 0, 0.35],
+  [tr('Soverommet', "Bedroom"), 3.08, 2.56, -2.333, Math.PI, 0.35],
+  [tr('Gjesterommet', "Guest room"), 1.32, 2.56, -12.965, 0, 0.35],
+  [tr('Dukkestua', "Garden playhouse"), 1.473, -0.09, 8.58, Math.PI, 0.26],
+  [tr('Terrassen', "Play corner"), 2.32, -0.09, 2.54, -0.32, 0.47],
   ['Lekekroken', 1.12, 0, -8.41, 0.25, 0.34],
 ] as const
 

@@ -1,3 +1,4 @@
+import { tr } from './i18n.ts'
 import * as T from 'three'
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
 import type { Beat, ChapterFactory, Frame, Spawn } from './chapter.ts'
@@ -28,22 +29,22 @@ const stations: { ground: Spawn; landing: Spawn; down: Point; label: string; nam
     ground: [2.78, 2.56, -8.93, Math.PI, -0.06],
     landing: deck,
     down: [2.489, 4.2155, -9.214],
-    label: 'Vinsj deg om bord',
-    name: 'skuta',
+    label: tr('Vinsj deg om bord', 'Winch yourself aboard'),
+    name: tr('skuta', 'the ship'),
   },
   {
     ground: [2.94, 2.56, -10.17, -Math.PI / 2, -0.06],
     landing: desk,
     down: [2.99, 3.3025, -10.33],
-    label: 'Vinsj deg opp på skrivebordet',
-    name: 'skrivebordet',
+    label: tr('Vinsj deg opp på skrivebordet', 'Winch yourself up to the desk'),
+    name: tr('skrivebordet', 'the desk'),
   },
   {
     ground: [3.72, 2.56, -10.22, -0.6, -0.06],
     landing: baskets,
     down: [4.071, 3.543, -10.341],
-    label: 'Vinsj deg opp til lekekassene',
-    name: 'lekekassene',
+    label: tr('Vinsj deg opp til lekekassene', 'Winch yourself up to the toy bins'),
+    name: tr('lekekassene', 'the toy bins'),
   },
 ]
 const searches = [
@@ -52,32 +53,44 @@ const searches = [
     at: [2.416, 4.2155, -9.145] as Point,
     yaw: 1.4,
     tint: 0xcb3044,
-    name: 'de røde dekkbuksene',
-    message: 'En kjeks formet som en gullmynt. Den har tannmerker på begge sider.',
+    name: tr('de røde dekkbuksene', 'the red deck pants'),
+    message: tr(
+      'En kjeks formet som en gullmynt. Den har tannmerker på begge sider.',
+      'A cookie shaped like a gold coin. It has teeth marks on both sides.',
+    ),
   },
   {
     check: desk,
     at: [2.99, 3.3025, -10.505] as Point,
     yaw: -0.5,
     tint: 0x6073e9,
-    name: 'de blå skrivebuksene',
-    message: 'Du fant lekesabelen! Prøv den på den hengende korken ved matrosen.',
+    name: tr('de blå skrivebuksene', 'the blue desk pants'),
+    message: tr(
+      'Du fant lekesabelen! Prøv den på den hengende korken ved matrosen.',
+      'You found the toy sword! Try it on the hanging cork by the sailor.',
+    ),
   },
   {
     check: baskets,
     at: [4.154, 3.543, -10.412] as Point,
     yaw: -1.65,
     tint: 0xf09b31,
-    name: 'de gule kassebuksene',
-    message: 'En gummiand så liten at selv kapteinen kaller den lille venn.',
+    name: tr('de gule kassebuksene', 'the yellow toy-bin pants'),
+    message: tr(
+      'En gummiand så liten at selv kapteinen kaller den lille venn.',
+      'A rubber duck so tiny that even the captain calls it Little Friend.',
+    ),
   },
   {
     check: floor,
     at: [3.933, 2.56, -10.035] as Point,
     yaw: -0.19,
     tint: 0x38ac90,
-    name: 'de grønne landbuksene',
-    message: 'En knapp med hull i. Kapteinen har skrevet «nødsmultring» på den.',
+    name: tr('de grønne landbuksene', 'the green shore pants'),
+    message: tr(
+      'En knapp med hull i. Kapteinen har skrevet «nødsmultring» på den.',
+      'A button with a hole. The captain wrote “emergency doughnut” on it.',
+    ),
   },
 ]
 const point = (p: Spawn): Point => [p[0], p[1], p[2]]
@@ -340,10 +353,16 @@ export const pirates: ChapterFactory = (stage) => {
       const hint = complete
         ? player.y >= lookout[1] - 0.05
           ? frame.touch
-            ? 'Hopp fra planken og hold Fly for å sveve.'
-            : 'Hopp fra planken og hold F for å sveve.'
-          : 'Følg gullsporene til badet. Du kan også lette fra masta.'
-        : `Let i alle fire buksene (${4 - missing.length} av 4). Vinsjene løfter deg opp.`
+            ? tr('Hopp fra planken og hold Fly for å sveve.', 'Jump from the plank and hold Fly to glide.')
+            : tr('Hopp fra planken og hold F for å sveve.', 'Jump from the plank and hold F to glide.')
+          : tr(
+            'Følg gullsporene til badet. Du kan også lette fra masta.',
+            'Follow the golden trail to the bathroom. You can also glide from the mast.',
+          )
+        : tr(
+          `Let i alle fire buksene (${4 - missing.length} av 4). Vinsjene løfter deg opp.`,
+          `Search all four pairs of pants (${4 - missing.length} of 4). Use the winches to reach them.`,
+        )
       const candidates = missing
         .map(({ check, i }) => {
           const station = stations[i]
@@ -435,7 +454,7 @@ export const pirates: ChapterFactory = (stage) => {
         }
         const pitch = T.MathUtils.lerp(0.76, -0.18, easing(Math.min(progress * 3, 1)))
         return {
-          hint: 'Styr fallskjermen mot høyre eller venstre.',
+          hint: tr('Styr fallskjermen mot høyre eller venstre.', 'Steer the parachute left or right.'),
           warp: [x, y, z, -Math.PI / 2, pitch],
           lock: progress < 1,
           hideHands: progress < 1,
@@ -457,7 +476,7 @@ export const pirates: ChapterFactory = (stage) => {
               goal,
               warp: to,
               next: step | spotted,
-              message: 'Der er blikkvakta! Den smetter inn på badet.',
+              message: tr('Der er blikkvakta! Den smetter inn på badet.', 'There’s the tin guard! It slips into the bathroom.'),
             }
           }
           audio.play('land')
@@ -506,7 +525,7 @@ export const pirates: ChapterFactory = (stage) => {
         available.push({
           point: check,
           radius: i === 0 ? 0.092 : 0.14,
-          prompt: 'Let i ' + name,
+          prompt: tr('Let i ', 'Search ') + name,
           use: () => {
             const next = step | (1 << i)
             const last = (next & pantsMask) === pantsMask
@@ -515,8 +534,8 @@ export const pirates: ChapterFactory = (stage) => {
             return {
               next,
               message: last
-                ? (i === 1 ? 'En lekesabel og et brettet kart!' : 'Et kart, brettet som et papirfly!') +
-                  ' Blikkvakta gikk mot badet.'
+                ? (i === 1 ? tr('En lekesabel og et brettet kart!', 'A toy sword and a folded map!') : tr('Et kart, brettet som et papirfly!', 'A map folded into a paper plane!')) +
+                  tr(' Blikkvakta gikk mot badet.', ' The tin guard headed toward the bathroom.')
                 : message,
             }
           },
@@ -529,13 +548,13 @@ export const pirates: ChapterFactory = (stage) => {
           prompt: label,
           use: () => {
             move(frame, to)
-            return { message: 'På vei til ' + name + '!', lock: true }
+            return { message: tr(`På vei til ${name}!`, `Heading to ${name}!`), lock: true }
           },
         })
         available.push({
           point: down,
           radius: 0.078,
-          prompt: 'Vinsj deg ned på gulvet',
+          prompt: tr('Vinsj deg ned på gulvet', 'Winch yourself down to the floor'),
           use: () => {
             move(frame, ground)
             return { lock: true }
@@ -545,22 +564,28 @@ export const pirates: ChapterFactory = (stage) => {
       available.push({
         point: captainCall,
         radius: 0.076,
-        prompt: 'Snakk med kapteinen',
+        prompt: tr('Snakk med kapteinen', 'Talk to the captain'),
         use: () => {
           audio.play('click')
           return step & briefed
-            ? { message: '«Hvis noen finner smultringen min, må dere si fra!»' }
+            ? { message: tr(
+              '«Hvis noen finner smultringen min, må dere si fra!»',
+              '“If anyone finds my doughnut, let me know!”',
+            ) }
             : {
                 next: step | briefed,
                 message:
-                  '«Jeg så blikkvakta! Jeg tegnet et kart, men det ligger i en av de fire buksene mine.»',
+                  tr(
+                    '«Jeg så blikkvakta! Jeg tegnet et kart, men det ligger i en av de fire buksene mine.»',
+                    '“I saw the tin guard! I drew a map, but it’s in one of my four pairs of pants.”',
+                  ),
               }
         },
       })
       available.push({
         point: mast,
         radius: 0.077,
-        prompt: 'Klatre til utkikkstønna',
+        prompt: tr('Klatre til utkikkstønna', 'Climb to the crow’s nest'),
         use: () => {
           move(frame, lookout)
           return { lock: true }
@@ -569,7 +594,7 @@ export const pirates: ChapterFactory = (stage) => {
       available.push({
         point: lookout,
         radius: 0.083,
-        prompt: 'Klatre ned fra masta',
+        prompt: tr('Klatre ned fra masta', 'Climb down the mast'),
         use: () => {
           move(frame, deck)
           return { lock: true }
@@ -578,19 +603,19 @@ export const pirates: ChapterFactory = (stage) => {
       available.push({
         point: chuteStart,
         radius: 0.066,
-        prompt: 'Hopp med fallskjermen',
+        prompt: tr('Hopp med fallskjermen', 'Jump with the parachute'),
         use: () => {
           descent = { from: [player.x, player.y, player.z], start: time, drift: 0 }
           audio.play('jump')
-          return { lock: true, message: 'Fallskjermen folder seg ut. Styr med høyre og venstre.' }
+          return { lock: true, message: tr('Fallskjermen folder seg ut. Styr med høyre og venstre.', 'The parachute opens. Steer left and right.') }
         },
       })
       if (step & 2) {
         const prompt = hasMedal
-          ? 'Ring i korken igjen'
+          ? tr('Ring i korken igjen', 'Strike the cork again')
           : inReach
-            ? 'Sving lekesabelen!'
-            : 'Vent på gullringen, så sving'
+            ? tr('Sving lekesabelen!', 'Swing the toy sword!')
+            : tr('Vent på gullringen, så sving', 'Wait for the gold ring, then swing')
         available.push({
           point: practice,
           radius: 0.19,
@@ -598,11 +623,14 @@ export const pirates: ChapterFactory = (stage) => {
           use: () => {
             swing = time
             audio.play(hasMedal ? 'click' : inReach ? 'collect' : 'fire')
-            if (hasMedal) return { message: 'Ding! Matrosen bukker for korkmesteren.' }
-            if (!inReach) return { message: 'Nesten! Sving når gullringen lyser.' }
+            if (hasMedal) return { message: tr('Ding! Matrosen bukker for korkmesteren.', 'Ding! The sailor bows to the cork champion.') }
+            if (!inReach) return { message: tr('Nesten! Sving når gullringen lyser.', 'Almost! Swing when the gold ring lights up.') }
             return {
               next: step | wonPractice,
-              message: 'Ding! Matrosen kårer deg til verdensmester i korkfekting.',
+              message: tr(
+                'Ding! Matrosen kårer deg til verdensmester i korkfekting.',
+                'Ding! The sailor names you world champion in cork fencing.',
+              ),
             }
           },
         })
@@ -610,11 +638,14 @@ export const pirates: ChapterFactory = (stage) => {
         available.push({
           point: practice,
           radius: 0.19,
-          prompt: 'Spør matrosen om hjelp',
+          prompt: tr('Spør matrosen om hjelp', 'Ask the sailor for help'),
           use: () => {
             audio.play('click')
             return {
-              message: '«Jeg så blå bukser på skrivebordet. Kanskje sabelen fortsatt ligger i lomma?»',
+              message: tr(
+                '«Jeg så blå bukser på skrivebordet. Kanskje sabelen fortsatt ligger i lomma?»',
+                '“I saw blue pants on the desk. Maybe the sword is still in the pocket?”',
+              ),
             }
           },
         })
@@ -623,7 +654,7 @@ export const pirates: ChapterFactory = (stage) => {
         available.push({
           point: threshold,
           radius: 0.15,
-          prompt: 'Følg blikkvakta inn på badet',
+          prompt: tr('Følg blikkvakta inn på badet', 'Follow the tin guard into the bathroom'),
           use: () => ({ done: true }),
         })
 

@@ -1,3 +1,4 @@
+import { tr } from './i18n.ts'
 import * as T from 'three'
 import { catalogue } from '../house/collection/catalog.ts'
 import {
@@ -33,6 +34,29 @@ const available = [
   'kjokken-fisk',
   'kjokken-sitron',
 ]
+const toyEnglish: Record<string, string> = {
+  'bamser-hund': 'Plush dog',
+  'bamser-grinchen': 'The Grinch',
+  'bamser-blaa': 'Blue teddy bear',
+  'bamser-vindusfigur': 'Little window figure',
+  'bamser-flaske': 'Christmas bottle',
+  'bamser-gripehand': 'Grabber hand',
+  'hyller-kamel': 'Camel',
+  'hyller-kaktus': 'Cactus',
+  'hyller-ugle': 'Owl',
+  'lekekasser-pirat': 'Captain with an eyepatch',
+  'lekekasser-fly': 'Propeller plane',
+  'lekekasser-banan': 'Banana figure',
+  'lekekasser-matros': 'Little sailor',
+  'lekekasser-trollmann': 'Wizard with a purple hat',
+  'skatter-sjomann': 'Sailor',
+  'skatter-bille': 'Beetle',
+  'stue-bamse': 'Teddy in blue trousers',
+  'stue-mus-rod': 'Christmas mouse in red',
+  'stue-hest': 'Little wooden horse',
+  'kjokken-fisk': 'Fish',
+  'kjokken-sitron': 'Lemon',
+}
 export type Choice = { id: string; name: string; model: T.Group; style: Outfit; place: number }
 export function toySelector(start: (choice: Choice) => void) {
   const dialog = el('dressing') as HTMLDialogElement
@@ -50,17 +74,17 @@ export function toySelector(start: (choice: Choice) => void) {
   edge.position.set(-2, 1, -2)
   stage.add(key, edge, new T.HemisphereLight(0xfff9f1, 0xd2eaff, 1.9))
   const options = catalogue.filter((item) => available.includes(item.id) || item.id.startsWith('bamser-'))
-  avatar.add(new Option('Klossefigur', 'brick'))
-  for (const item of options) avatar.add(new Option(item.label, item.id))
-  avatar.add(new Option('Blikkvakt', 'robot'))
+  avatar.add(new Option(tr('Klossefigur', "Brick figure"), 'brick'))
+  for (const item of options) avatar.add(new Option(tr(item.label, toyEnglish[item.id] ?? item.label), item.id))
+  avatar.add(new Option(tr('Blikkvakt', "Tin guard"), 'robot'))
   for (const [i, place] of places.entries()) destination.add(new Option(place[0], String(i)))
   const form = el('outfit')
   const fields: Record<keyof Outfit, string> = {
-    top: 'Genser',
-    pants: 'Bukse',
-    face: 'Ansikt',
-    hat: 'Hatt',
-    gear: 'Utstyr',
+    top: tr('Genser', "Shirt"),
+    pants: tr('Bukse', "Trousers"),
+    face: tr('Ansikt', "Face"),
+    hat: tr('Hatt', "Hat"),
+    gear: tr('Utstyr', "Gear"),
   }
   let style: Outfit = { top: 1, pants: 1, gear: 1, face: 0, hat: 1 }
   let instance: T.Group
@@ -98,7 +122,7 @@ export function toySelector(start: (choice: Choice) => void) {
     line.append(label)
     for (const direction of [-1, 1]) {
       const button = document.createElement('button')
-      button.ariaLabel = (direction < 0 ? 'Forrige ' : 'Neste ') + fields[k].toLowerCase()
+      button.ariaLabel = (direction < 0 ? tr('Forrige ', "Previous ") : tr('Neste ', "Next ")) + fields[k].toLowerCase()
       button.textContent = direction < 0 ? '‹' : '›'
       button.onclick = () => {
         style[k] = (style[k] + direction + counts[k]) % counts[k]
@@ -111,7 +135,7 @@ export function toySelector(start: (choice: Choice) => void) {
   }
   const shuffle = document.createElement('button')
   shuffle.id = 'shuffle'
-  shuffle.textContent = 'Overrask meg!'
+  shuffle.textContent = tr('Overrask meg!', "Surprise me!")
   shuffle.onclick = () => {
     style = outfit(Math.floor(Math.random() * 1e9))
     show()

@@ -1,3 +1,4 @@
+import { tr } from './i18n.ts'
 import * as T from 'three'
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
@@ -369,35 +370,41 @@ export const morning: ChapterFactory = ({ root, audio, borrow }) => {
         return actionAt(
           frame,
           signSpot,
-          'Milo har våknet. Se etter noe rødt ved sofaen.',
-          'Plukk opp stoppskiltet',
+          tr('Milo har våknet. Se etter noe rødt ved sofaen.', 'Milo is awake. Look for something red by the sofa.'),
+          tr('Plukk opp stoppskiltet', 'Pick up the stop sign'),
           () => {
             audio.play('pickup')
-            return { next: 1, message: 'Et stoppskilt i musestørrelse.' }
+            return { next: 1, message: tr('Et stoppskilt i musestørrelse.', 'A mouse-sized stop sign.') }
           },
         )
       if (step === 1)
         return actionAt(
           frame,
           cleanerSpot,
-          'Gå til Roborock ved den røde sofaen.',
-          'Sett skiltet på Roborock',
+          tr('Gå til Roborock ved den røde sofaen.', 'Go to Roborock by the red sofa.'),
+          tr('Sett skiltet på Roborock', 'Put the sign on Roborock'),
           () => {
             audio.play('click')
-            return { next: 2, message: 'Milo setter det på Roborock. God morgen, støvsuger.' }
+            return { next: 2, message: tr(
+              'Milo setter det på Roborock. God morgen, støvsuger.',
+              'Milo sets it on Roborock. Good morning, vacuum.',
+            ) }
           },
         )
       if (step === 2) {
         const beat = actionAt(
           frame,
           breakfastSpot,
-          'Gå inn i musegangen og hils på de seks klossefolkene.',
-          'Spis frokost med klossefolkene',
+          tr('Gå inn i musegangen og hils på de seks klossefolkene.', 'Go into the mouse passage and greet the six toy figures.'),
+          tr('Spis frokost med klossefolkene', 'Have breakfast with the toy figures'),
           () => {
             dongAt = time
             audio.piano(36)
             audio.piano(43, 0.017)
-            return { next: 3, message: 'Han bakerst lener seg godt tilbake. DONG. Alle seks ser opp.' }
+            return { next: 3, message: tr(
+              'Han bakerst lener seg godt tilbake. DONG. Alle seks ser opp.',
+              'The one at the back leans back. DONG. All six look up.',
+            ) }
           },
         )
         if (player.z > -4.39 && player.x > 2.55) beat.goal = [3.325, 0, -4.44]
@@ -409,11 +416,11 @@ export const morning: ChapterFactory = ({ root, audio, borrow }) => {
         return actionAt(
           frame,
           matSpot,
-          'Se på dørmatta ved fyrstikkeska.',
-          'Åpne brevet fra badeanda',
+          tr('Se på dørmatta ved fyrstikkeska.', 'Look at the doormat by the matchbox.'),
+          tr('Åpne brevet fra badeanda', 'Open the letter from the rubber duck'),
           () => {
             audio.play('click')
-            return { next: 4, message: '«Hei. Jeg er fremdeles i taket.»' }
+            return { next: 4, message: tr('«Hei. Jeg er fremdeles i taket.»', '“Hi. I’m still up at the ceiling.”') }
           },
         )
       if (step === 4) {
@@ -421,14 +428,20 @@ export const morning: ChapterFactory = ({ root, audio, borrow }) => {
         return actionAt(
           frame,
           rescue ? rescueSpot : keepSpot,
-          'Turkis ring: hjelp badeanda. Gul ring: legg brevet i lomma og fortsett.',
-          rescue ? 'Gå til badet og hjelp badeanda' : 'Legg brevet i lomma',
+          tr(
+            'Turkis ring: hjelp badeanda. Gul ring: legg brevet i lomma og fortsett.',
+            'Teal ring: help the rubber duck. Yellow ring: pocket the letter and move on.',
+          ),
+          rescue ? tr('Gå til badet og hjelp badeanda', 'Go to the bathroom and help the rubber duck') : tr('Legg brevet i lomma', 'Pocket the letter'),
           () =>
             rescue
               ? {
                   next: 5,
                   warp: lookAt(bathEntry, [3.6, 3.7, -5.2], 0.32),
-                  message: 'Badeanda har fått kurven sin helt opp i taket.',
+                  message: tr(
+                    'Badeanda har fått kurven sin helt opp i taket.',
+                    'The rubber duck got his basket all the way up to the ceiling.',
+                  ),
                 }
               : { done: true },
         )
@@ -438,23 +451,26 @@ export const morning: ChapterFactory = ({ root, audio, borrow }) => {
         return actionAt(
           frame,
           winchSpot,
-          'Finn sveiva ved badekaret og få kurven ned.',
-          'Sveiv ned kurven',
+          tr('Finn sveiva ved badekaret og få kurven ned.', 'Find the crank by the bathtub and lower the basket.'),
+          tr('Sveiv ned kurven', 'Lower the basket'),
           () => {
             audio.play('click')
             dropAt = time
-            return { next: 6, message: 'Et lite gult hode titter over kanten.' }
+            return { next: 6, message: tr('Et lite gult hode titter over kanten.', 'A little yellow head peeks over the edge.') }
           },
         )
       if (step === 6) {
-        if (!lowered) return { hint: 'Hold øye med kurven mens den kommer ned.', goal: goodnight }
-        return actionAt(frame, goodnight, 'Gå til kurven ved badekaret.', 'Hjelp badeanda ut', () => {
+        if (!lowered) return { hint: tr('Hold øye med kurven mens den kommer ned.', 'Watch the basket as it comes down.'), goal: goodnight }
+        return actionAt(frame, goodnight, tr('Gå til kurven ved badekaret.', 'Go to the basket by the bathtub.'), tr('Hjelp badeanda ut', 'Help the rubber duck out'), () => {
           audio.piano(76)
           audio.piano(79, 0.13)
-          return { next: 7, message: '«Takk! I kveld skal jeg bare opp på vasken.»' }
+          return { next: 7, message: tr(
+            '«Takk! I kveld skal jeg bare opp på vasken.»',
+            '“Thanks! Tonight I’m only going as high as the sink.”',
+          ) }
         })
       }
-      return actionAt(frame, goodnight, 'Si ha det til badeanda.', 'Vink til badeanda', () => ({
+      return actionAt(frame, goodnight, tr('Si ha det til badeanda.', 'Say goodbye to the rubber duck.'), tr('Vink til badeanda', 'Wave to the rubber duck'), () => ({
         done: true,
       }))
     },

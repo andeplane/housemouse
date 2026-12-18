@@ -20,7 +20,7 @@ Housemouse is a mouse-sized adventure through a 3D recreation of my house, built
 
 ## How to play
 
-The menus are in Norwegian. Choose **Spill** for the story or **Fri utforsking** to pick a toy and a starting point. Follow the golden arrow to the next story objective and approach objects to see what you can do with them.
+The game opens in English. Choose **English** or **Norsk** on the title screen. Select **Play** for the story or **Free exploration** to pick a toy and a starting point. Follow the golden arrow to the next story objective and approach objects to see what you can do with them.
 
 | Action | Keyboard and mouse | Touch |
 | --- | --- | --- |

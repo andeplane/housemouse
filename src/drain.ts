@@ -1,3 +1,4 @@
+import { tr } from './i18n.ts'
 import * as T from 'three'
 import type { Beat, Spawn } from './chapter.ts'
 import type { Motor } from './movement.ts'
@@ -288,8 +289,8 @@ export function createDrainRide(world: T.Scene, audio: Sound) {
       if (!ready || !(input.action || hitDrain)) {
         const near = distance < 0.43 && player.y >= drain.y - 0.018 && player.y < drain.y + 0.39
         return {
-          hint: near ? 'Det bobler i sluket! Hopp nedi og se hvor røret går.' : '',
-          prompt: ready ? 'Hopp i sluket' : undefined,
+          hint: near ? tr('Det bobler i sluket! Hopp nedi og se hvor røret går.', 'The drain is bubbling! Jump in and see where the pipe leads.') : '',
+          prompt: ready ? tr('Hopp i sluket', 'Jump into the drain') : undefined,
         }
       }
       ride = {
@@ -311,7 +312,7 @@ export function createDrainRide(world: T.Scene, audio: Sound) {
     if (ride.age < dive) {
       swirl.material.uniforms.strength.value = lerp(1, 1.9, ride.age / dive)
       return {
-        hint: 'Nedi røret!',
+        hint: tr('Nedi røret!', 'Down the pipe!'),
         lock: true,
         hideHands: true,
         usedAction: true,
@@ -330,9 +331,9 @@ export function createDrainRide(world: T.Scene, audio: Sound) {
       }
       ride.u = u
       animatePipe(time, u, ride.reduced)
-      const steering = input.touch ? 'Styr med spaken' : 'Styr med A og D'
+      const steering = input.touch ? tr('Styr med spaken', 'Steer with the stick') : tr('Styr med A og D', 'Steer with A and D')
       return {
-        hint: `${steering} · Bobler ${ride.score}/${collectible.length}`,
+        hint: tr(`${steering} · Bobler ${ride.score}/${collectible.length}`, `${steering} · Bubbles ${ride.score}/${collectible.length}`),
         lock: true,
         hideHands: true,
       }
@@ -340,16 +341,16 @@ export function createDrainRide(world: T.Scene, audio: Sound) {
     if (before < dive + slide) audio.play('splash')
     if (ride.age < dive + slide + pop) {
       splash((ride.age - dive - slide) / pop, ride.reduced)
-      return { hint: 'Plask! Ut av doen!', lock: true, hideHands: true }
+      return { hint: tr('Plask! Ut av doen!', 'Splash! Out of the toilet!'), lock: true, hideHands: true }
     }
     const { score } = ride
     reset()
     if (score === collectible.length) audio.play('win')
-    const bonus = score ? ` Du fanget ${score === 1 ? 'én boble' : `${score} bobler`}.` : ''
+    const bonus = score ? tr(` Du fanget ${score === 1 ? 'én boble' : `${score} bobler`}.`, ` You caught ${score === 1 ? 'one bubble' : `${score} bubbles`}.`) : ''
     return {
       hint: '',
       warp: toilet,
-      message: `Plask! Du kom ut av doen!${bonus}`,
+      message: tr(`Plask! Du kom ut av doen!${bonus}`, `Splash! You came out of the toilet!${bonus}`),
     }
   }
 

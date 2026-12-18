@@ -1,3 +1,4 @@
+import { tr } from './i18n.ts'
 import * as T from 'three'
 import type { Motor } from './movement.ts'
 
@@ -6,8 +7,8 @@ const heater = new T.Vector3(3.18, 2.218, 0.374)
 const halfWidth = 0.25
 const halfHeight = 0.02
 const warningRange = 0.24
-const heatWarning = 'Varmelampa er glovarm. Hold avstand!'
-const sizzleWarning = 'Au! Varmelampa svir.'
+const heatWarning = tr('Varmelampa er glovarm. Hold avstand!', 'The patio heater is scorching hot. Keep back!')
+const sizzleWarning = tr('Au! Varmelampa svir.', 'Ow! The patio heater burns.')
 
 function softLightMap() {
   const size = 64

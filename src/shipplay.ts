@@ -1,3 +1,4 @@
+import { tr } from './i18n.ts'
 import * as T from 'three'
 import { deckHeight } from '../house/collection/catalog.ts'
 import type { Motor } from './movement.ts'
@@ -136,8 +137,8 @@ export function shipPlay(
     loot.position.y = 0.169 + rise * (0.017 + 0.0018 * Math.sin(time * 4))
     loot.rotation.y = rise * (Math.PI + 0.38 * Math.sin(time * 3))
 
-    if (atHelm) return busy ? 'Konfettisalutt!' : 'Vri på roret!'
-    if (atChest) return open ? 'Gull i jolla! Lukk kista' : 'Åpne skattekista i jolla'
+    if (atHelm) return busy ? tr('Konfettisalutt!', 'Confetti salute!') : tr('Vri på roret!', 'Turn the ship’s wheel!')
+    if (atChest) return open ? tr('Gull i jolla! Lukk kista', 'Gold in the dinghy! Close the chest') : tr('Åpne skattekista i jolla', 'Open the treasure chest in the dinghy')
     return ''
   }
 }

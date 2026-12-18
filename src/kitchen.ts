@@ -1,3 +1,4 @@
+import { tr } from './i18n.ts'
 import * as T from 'three'
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
 import type { Beat, ChapterFactory, Spawn } from './chapter.ts'
@@ -219,20 +220,20 @@ export const kitchen: ChapterFactory = ({ root, solids, audio }) => {
         Math.hypot(player.x - x, player.y - y, player.z - z) < radius
       let prompt: string
       if (near(tapReach, 0.17)) {
-        prompt = tapOn ? 'Steng krana' : 'Åpne krana'
+        prompt = tapOn ? tr('Steng krana', 'Turn off the faucet') : tr('Åpne krana', 'Turn on the faucet')
         if (action) tapOn = !tapOn
       } else if (near(ladleReach, 0.18) && player.z < -6.91) {
-        prompt = bridgeOpen ? 'Vipp opp øsebrua' : 'Legg ut øsebrua'
+        prompt = bridgeOpen ? tr('Vipp opp øsebrua', 'Raise the ladle bridge') : tr('Legg ut øsebrua', 'Lower the ladle bridge')
         if (action) bridgeOpen = !bridgeOpen
       } else if (near(tapeReach, 0.14)) {
-        prompt = 'Ta teipbanen'
+        prompt = tr('Ta teipbanen', 'Ride the tape zip line')
         if (action) ride = { type: 'zip', time: 0 }
       } else if (near(drawerReach, 0.19)) {
         if (drawerOpen && player.y > 0.145) return { hint: '' }
-        prompt = drawerOpen ? 'Lukk skuffen' : 'Åpne skuffen'
+        prompt = drawerOpen ? tr('Lukk skuffen', 'Close the drawer') : tr('Åpne skuffen', 'Open the drawer')
         if (action) drawerOpen = !drawerOpen
       } else if (near(rebound, 0.097) && player.grounded) {
-        prompt = 'Sprett på strikken'
+        prompt = tr('Sprett på strikken', 'Bounce on the rubber band')
         if (action) ride = { type: 'bounce', time: 0 }
       } else return { hint: '' }
       if (!action) return { hint: '', prompt }

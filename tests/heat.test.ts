@@ -10,8 +10,8 @@ import { outdoorPlatforms } from '../src/outdoors.ts'
 const terrace = { x0: 2.5, x1: 3.8, y0: -0.2, y1: -0.09, z0: 0, z1: 1 }
 const walkway = { ...terrace, y0: 2.143, y1: 2.16, z0: 0.41, z1: 0.71 }
 const idle: Motion = { forward: 0, right: 0, jump: false, sprint: false, crouch: false }
-const warning = 'Varmelampa er glovarm. Hold avstand!'
-const sizzle = 'Au! Varmelampa svir.'
+const warning = 'The patio heater is scorching hot. Keep back!'
+const sizzle = 'Ow! The patio heater burns.'
 
 function setup(mini: boolean, obstacles: Box[] = []) {
   const motor = new Motor([terrace, walkway, ...obstacles], [])

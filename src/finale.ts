@@ -1,3 +1,4 @@
+import { tr } from './i18n.ts'
 import * as T from 'three'
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
@@ -16,10 +17,10 @@ const dock: Point = [1.5, 0, -4.53]
 const noteSpot: Point = [1.5, 0, -4.43]
 
 const players = [
-  { spot: [1.2, 0, -4.73], label: 'piano', name: 'klossefolkene', note: 64, colour: 0xffbc43 },
-  { spot: [1.42, 0, -4.73], label: 'bass', name: 'nattoget', note: 48, colour: 0x65ddbb },
-  { spot: [1.64, 0, -4.73], label: 'tekopp', name: 'piratene', note: 67, colour: 0xff9367 },
-  { spot: [1.86, 0, -4.73], label: 'plopp', name: 'badekarhavet', note: 74, colour: 0x79bfff },
+  { spot: [1.2, 0, -4.73], label: 'piano', name: tr('klossefolkene', 'the toy figures'), note: 64, colour: 0xffbc43 },
+  { spot: [1.42, 0, -4.73], label: 'bass', name: tr('nattoget', 'the night train'), note: 48, colour: 0x65ddbb },
+  { spot: [1.64, 0, -4.73], label: tr('tekopp', 'teacup'), name: tr('piratene', 'the pirates'), note: 67, colour: 0xff9367 },
+  { spot: [1.86, 0, -4.73], label: tr('plopp', 'pop'), name: tr('badekarhavet', 'the bathtub sea'), note: 74, colour: 0x79bfff },
 ] satisfies { spot: Point; label: string; name: string; note: number; colour: number }[]
 const phrases = [
   [0, 1, 0],
@@ -243,18 +244,48 @@ function face(ground: Point, destination: Point): Spawn {
 }
 
 const homeActions = [
-  [rampSpot, 'Hent treplanken til vugga.', 'Ta treplanken', 'Den passer akkurat over kanten.'],
-  [dock, 'Bær planken til spilledåsen.', 'Legg planken som rampe', 'Nå kan vi trille vugga inn.'],
+  [
+    rampSpot,
+    tr('Hent treplanken til vugga.', 'Find the wooden plank for the cradle.'),
+    tr('Ta treplanken', 'Pick up the plank'),
+    tr('Den passer akkurat over kanten.', 'It fits right over the edge.'),
+  ],
+  [
+    dock,
+    tr('Bær planken til spilledåsen.', 'Carry the plank to the music box.'),
+    tr('Legg planken som rampe', 'Set the plank down as a ramp'),
+    tr('Nå kan vi trille vugga inn.', 'Now we can roll the cradle inside.'),
+  ],
   [
     clothSpot,
-    'Finn filtpleddet ved siden av spilledåsen.',
-    'Ta filtpleddet',
-    'Mykt nok for selv de minste tannhjulene.',
+    tr('Finn filtpleddet ved siden av spilledåsen.', 'Find the felt blanket beside the music box.'),
+    tr('Ta filtpleddet', 'Pick up the felt blanket'),
+    tr('Mykt nok for selv de minste tannhjulene.', 'Soft enough for even the tiniest gears.'),
   ],
-  [dock, 'Legg pleddet i spilledåsen.', 'Legg ut pleddet', 'Storebror stryker ut den siste bretten.'],
-  [cradleSpot, 'Gå til vugga. Den står på to meier.', 'Ta tak i vugga', 'Den lille sover fremdeles. Hysj.'],
-  [dock, 'Skyv vugga forsiktig fram til rampa.', 'Trill vugga inn', 'Storebror legger seg ved siden av.'],
-  [dock, 'Trekk opp spilledåsen.', 'Drei messingnøkkelen', 'Klikk, klikk … nå mangler bare én tone.'],
+  [
+    dock,
+    tr('Legg pleddet i spilledåsen.', 'Lay the blanket inside the music box.'),
+    tr('Legg ut pleddet', 'Lay out the blanket'),
+    tr('Storebror stryker ut den siste bretten.', 'Big Brother smooths out the last crease.'),
+  ],
+  [
+    cradleSpot,
+    tr('Gå til vugga. Den står på to meier.', 'Go to the cradle. It rests on two rockers.'),
+    tr('Ta tak i vugga', 'Take hold of the cradle'),
+    tr('Den lille sover fremdeles. Hysj.', 'The little one is still asleep. Shh.'),
+  ],
+  [
+    dock,
+    tr('Skyv vugga forsiktig fram til rampa.', 'Gently push the cradle up to the ramp.'),
+    tr('Trill vugga inn', 'Roll the cradle inside'),
+    tr('Storebror legger seg ved siden av.', 'Big Brother lies down beside him.'),
+  ],
+  [
+    dock,
+    tr('Trekk opp spilledåsen.', 'Wind up the music box.'),
+    tr('Drei messingnøkkelen', 'Turn the brass key'),
+    tr('Klikk, klikk … nå mangler bare én tone.', 'Click, click… only one note is missing.'),
+  ],
 ] satisfies [Point, string, string, string][]
 
 export const finale: ChapterFactory = ({ root, audio, borrow }) => {
@@ -424,24 +455,36 @@ export const finale: ChapterFactory = ({ root, audio, borrow }) => {
       }
       scene(frame)
       if (step === 0)
-        return interact(frame, guardSpot, 'Snakk med storebroren ved pianoet.', 'Spør om den lille', () => ({
+        return interact(frame, guardSpot, tr('Snakk med storebroren ved pianoet.', 'Talk to Big Brother by the piano.'), tr('Spør om den lille', 'Ask about the little one'), () => ({
           next: 1,
           message:
-            '«Han våkner når det blir stille. Jeg lånte den fineste tonen. De andre låste dåsen så jeg skulle rekke hjem.»',
+            tr(
+              '«Han våkner når det blir stille. Jeg lånte den fineste tonen. De andre låste dåsen så jeg skulle rekke hjem.»',
+              '“He wakes up when it gets quiet. I borrowed the sweetest note. The others locked the box so I could get home in time.”',
+            ),
         }))
       if (step === 1) {
         const song = near(frame, songPad)
         return interact(
           frame,
           song ? songPad : homePad,
-          'Venstre: bygg et hjem i spilledåsen. Høyre: lag en sang med husorkesteret.',
-          song ? 'Samle husorkesteret' : 'Bygg et hjem i spilledåsen',
+          tr(
+            'Venstre: bygg et hjem i spilledåsen. Høyre: lag en sang med husorkesteret.',
+            'Left: make a home in the music box. Right: write a song with the house band.',
+          ),
+          song ? tr('Samle husorkesteret', 'Gather the house band') : tr('Bygg et hjem i spilledåsen', 'Make a home in the music box'),
           () => ({
             next: 2,
             ending: song ? 'song' : 'home',
             message: song
-              ? '«Jeg henter alle som kan lage en lyd,» sier storebror.'
-              : '«To soveplasser?» spør storebror. «Da blir jeg hos ham.»',
+              ? tr(
+                '«Jeg henter alle som kan lage en lyd,» sier storebror.',
+                '“I’ll get everyone who can make a sound,” says Big Brother.',
+              )
+              : tr(
+                '«To soveplasser?» spør storebror. «Da blir jeg hos ham.»',
+                '“Room for two?” asks Big Brother. “Then I can stay with him.”',
+              ),
           }),
         )
       }
@@ -458,12 +501,12 @@ export const finale: ChapterFactory = ({ root, audio, borrow }) => {
         const i = step - 2
         const { spot, label, name } = players[i]
         const replies = [
-          'Klossefolkene prøver én forsiktig tangent.',
-          'Strikken på nattoget synger en dyp tone.',
-          'Piratene banker på tekoppen med en liten skje.',
-          'Fra badekarhavet kommer et høyt, lite plopp.',
+          tr('Klossefolkene prøver én forsiktig tangent.', 'The toy figures try one soft piano note.'),
+          tr('Strikken på nattoget synger en dyp tone.', 'The night train’s rubber band hums a low note.'),
+          tr('Piratene banker på tekoppen med en liten skje.', 'The pirates tap the teacup with a tiny spoon.'),
+          tr('Fra badekarhavet kommer et høyt, lite plopp.', 'A little pop rings out from the bathtub sea.'),
         ]
-        return interact(frame, spot, 'Gå bort til ' + name + '.', 'Be om ' + label, () => {
+        return interact(frame, spot, tr(`Gå bort til ${name}.`, `Go to ${name}.`), tr('Be om ', 'Ask for ') + label, () => {
           play(i, time)
           return { next: step + 1, message: replies[i] }
         })
@@ -476,16 +519,19 @@ export const finale: ChapterFactory = ({ root, audio, borrow }) => {
           .map((n, index) => (index === phraseNote ? '› ' : '') + players[n].label)
           .join(' · ')
         const beat: Beat = {
-          hint: 'Spill: ' + hint,
+          hint: tr('Spill: ', 'Play: ') + hint,
           goal,
-          prompt: i >= 0 ? 'Spill ' + players[i].label : undefined,
+          prompt: i >= 0 ? tr('Spill ', 'Play ') + players[i].label : undefined,
         }
         if (i < 0 || !frame.action) return beat
         play(i, time)
         if (i !== phrase[phraseNote])
           return {
             ...beat,
-            message: 'Den får også være med. Prøv ' + players[phrase[phraseNote]].label + ' nå.',
+            message: tr(
+              `Den får også være med. Prøv ${players[phrase[phraseNote]].label} nå.`,
+              `That one can join in too. Try ${players[phrase[phraseNote]].label} now.`,
+            ),
           }
         phraseNote++
         if (phraseNote === phrase.length)
@@ -493,21 +539,24 @@ export const finale: ChapterFactory = ({ root, audio, borrow }) => {
             ...beat,
             next: step + 1,
             message:
-              step === 6 ? 'Nå svarer tekoppen og badekarhavet.' : 'Huset har funnet sin egen vuggesang.',
+              step === 6 ? tr('Nå svarer tekoppen og badekarhavet.', 'Now the teacup and the bathtub sea answer.') : tr('Huset har funnet sin egen vuggesang.', 'The house has found its own lullaby.'),
           }
         return beat
       }
       if (step === 8)
-        return interact(frame, dock, 'Gå til storebror ved spilledåsen.', 'Legg den lille til rette', () => ({
+        return interact(frame, dock, tr('Gå til storebror ved spilledåsen.', 'Go to Big Brother at the music box.'), tr('Legg den lille til rette', 'Tuck the little one in'), () => ({
           next: 9,
-          message: '«Hørte du?» hvisker storebror. «Det er plass til én tone til.»',
+          message: tr(
+            '«Hørte du?» hvisker storebror. «Det er plass til én tone til.»',
+            '“Did you hear that?” whispers Big Brother. “There’s room for one more note.”',
+          ),
         }))
       if (step === 9)
         return interact(
           frame,
           noteSpot,
-          'Gå til den lysende tonen ved spilledåsen.',
-          'Spill den siste tonen',
+          tr('Gå til den lysende tonen ved spilledåsen.', 'Go to the glowing note beside the music box.'),
+          tr('Spill den siste tonen', 'Play the final note'),
           () => {
             finalAt = time
             audio.piano(72)
@@ -515,12 +564,15 @@ export const finale: ChapterFactory = ({ root, audio, borrow }) => {
               next: 10,
               message:
                 ending === 'song'
-                  ? 'Hele huset holder pusten. Nå sover den lille.'
-                  : 'To små hoder under samme pledd. Nå sover de.',
+                  ? tr(
+                    'Hele huset holder pusten. Nå sover den lille.',
+                    'The whole house holds its breath. The little one is asleep.',
+                  )
+                  : tr('To små hoder under samme pledd. Nå sover de.', 'Two little heads share one blanket. Both are asleep.'),
             }
           },
         )
-      return interact(frame, noteSpot, 'Vent på morgenen ved spilledåsen.', 'La morgenen komme', () => ({
+      return interact(frame, noteSpot, tr('Vent på morgenen ved spilledåsen.', 'Wait for morning by the music box.'), tr('La morgenen komme', 'Let morning come'), () => ({
         done: true,
       }))
     },

@@ -1,3 +1,5 @@
+import { tr } from './i18n.ts'
+
 export type StoryIllustration =
   | 'music'
   | 'piano'
@@ -21,125 +23,169 @@ type SceneText = {
 
 export const storyScenes = {
   opening: {
-    title: 'Den siste tonen',
-    description:
+    title: tr('Den siste tonen', 'The Last Note'),
+    description: tr(
       'Akkurat idet Milo skal sovne, sier det knepp i spilledåsen. En blikkvakt rømmer med noe lysende. Tre andre låser lokket og løper hvert til sitt med en gullnøkkel.\n\n' +
       'Du våkner i fyrstikkeska bak gulvlista. Noen banker to korte og ett langt. Du banker tilbake. En skjult dør glir opp.',
-    chapter: 'Bak gulvlista',
+      'Just as Milo is about to fall asleep, the music box clicks. A tin guard runs off with something glowing. Three others lock the lid and scatter, each with a golden key.\n\n' +
+      'You wake up in a matchbox behind the baseboard. Someone taps out a pattern: two short knocks, then one long knock. Knock back to open a hidden door.',
+    ),
+    chapter: tr('Bak gulvlista', 'Behind the Baseboard'),
     illustration: 'music',
   },
   piano: {
-    title: 'Seks mann og et piano',
-    description:
+    title: tr('Seks mann og et piano', 'Six Workers and a Piano'),
+    description: tr(
       'Seks klossefolk under trappa tror den siste tonen har trillet bak pianoet. Hver gang de tar i, tråkker han bakerst på den samme tangenten. DONG! Milo snur seg i senga.\n\n' +
       'Prøv en annen tangent. Kanskje noen svarer på bankingen?',
-    chapter: 'Bak gulvlista',
+      'Six block figures under the stairs think the last note rolled behind the piano. Every time they lift, the one at the back steps on the same key. BOOM! Milo rolls over in bed.\n\n' +
+      'Try a different key. Perhaps someone will answer your knock.',
+    ),
+    chapter: tr('Bak gulvlista', 'Behind the Baseboard'),
     illustration: 'piano',
   },
   keys: {
-    title: 'Nøkkeljakten',
-    description:
+    title: tr('Nøkkeljakten', 'The Key Hunt'),
+    description: tr(
       'To korte bank, ett langt. Fyren med gul hjelm rekker deg en korkpistol. Bak veggen leder små lys til et kikkhull med utsikt mot stua. Der glitrer den første nøkkelen.',
-    chapter: 'Nøkkeljakten',
+      'Two short knocks and one long one. A worker in a yellow helmet hands you a cork gun. Behind the wall, small lights lead to a peephole overlooking the living room. The first key gleams there.',
+    ),
+    chapter: tr('Nøkkeljakten', 'The Key Hunt'),
     illustration: 'key',
   },
   firstKey: {
-    title: 'Det røde lyset',
-    description:
+    title: tr('Det røde lyset', 'The Red Light'),
+    description: tr(
       'Nøkkelen glipper. Kling! Under den røde sofaen tennes et lys. Roborock ruller ut.\n\n' +
       'Fyren med gul hjelm løfter et stoppskilt. Neste gang roboten passerer, sitter han oppå med skiltet i hånda.',
-    chapter: 'Nøkkeljakten',
+      'The key slips. Clink! A light comes on under the red sofa and Roborock rolls out.\n\n' +
+      'The worker in the yellow helmet holds up a stop sign. The next time the robot passes, he\'s riding on top with the sign in his hand.',
+    ),
+    chapter: tr('Nøkkeljakten', 'The Key Hunt'),
     illustration: 'robot',
   },
   kitchen: {
-    title: 'Kjøkkenet er et fjell',
-    description:
+    title: tr('Kjøkkenet er et fjell', 'The Kitchen Is a Mountain'),
+    description: tr(
       'Bak oppvaskmaskinen står skapdøra under vasken på gløtt. En blikkvakt marsjerer foran åpningen. Nøkkel nummer to ligger der inne. Den tredje glitrer på kjøkkenbenken.\n\n' +
       'Fra toppen av stigen ser vasken ut som et stup. Nede venter en klossefyr med feiekost.',
-    chapter: 'Nøkkeljakten',
+      'Beyond the dishwasher, the cabinet door under the sink stands ajar. A tin guard marches across the opening. The second key is inside. The third gleams on the kitchen counter.\n\n' +
+      'From the top of the ladder, the sink looks like a sheer drop. A worker with a broom waits down below.',
+    ),
+    chapter: tr('Nøkkeljakten', 'The Key Hunt'),
     illustration: 'ladder',
   },
   threeKeys: {
-    title: 'Tre nøkler, én tone for lite',
-    description:
+    title: tr('Tre nøkler, én tone for lite', 'Three Keys and a Missing Note'),
+    description: tr(
       'Tre gullnøkler passer i tre låser. Klossene venter ved spilledåsen. Oppe snur Milo seg i senga.\n\n' +
       'Vri om nøklene og lytt til melodien, helt til den skulle ha spilt den siste tonen.',
-    chapter: 'Nøkkeljakten',
+      'Three golden keys fit three locks. The block figures wait by the music box. Upstairs, Milo rolls over in bed.\n\n' +
+      'Turn the keys, then listen until the melody reaches its missing note.',
+    ),
+    chapter: tr('Nøkkeljakten', 'The Key Hunt'),
     illustration: 'music',
   },
   train: {
-    title: 'Nattoget',
-    description:
+    title: tr('Nattoget', 'The Night Train'),
+    description: tr(
       'Toget av trådsneller står stille. Lokføreren sitter med en halv strikk i hver hånd. Du kan hjelpe ham eller klatre opp langs trappa.\n\n' +
       'Oppe starter Roborock under dobbeltsenga. Snuplassen ved trappa er et fint sted å hoppe på.',
-    chapter: 'Nattoget til andre etasje',
+      'The spool train has stopped. The driver sits with half a rubber band in each hand. You can help him or climb up alongside the stairs.\n\n' +
+      'Upstairs, Roborock starts under the double bed. You can hop on where it turns near the stairs.',
+    ),
+    chapter: tr('Nattoget til andre etasje', 'The Night Train Upstairs'),
     illustration: 'train',
   },
   pirates: {
-    title: 'Kapteinen med fire bukser',
-    description:
+    title: tr('Kapteinen med fire bukser', 'The Captain with Four Pairs of Trousers'),
+    description: tr(
       'Kapteinen har sett blikkvakta og tegnet et kart. Han puttet det i bukselomma. Siden middag har han skiftet bukse fire ganger.\n\n' +
       'Let i lekekassene og om bord. Kapteinen bretter visst alle viktige papirer som papirfly.',
-    chapter: 'Sjørøverskuta',
+      'The captain saw the tin guard, drew a map and put it in his pocket. He\'s changed trousers four times since dinner.\n\n' +
+      'Search the toy boxes and look aboard the ship. The captain has a habit of folding important papers into airplanes.',
+    ),
+    chapter: tr('Sjørøverskuta', 'The Pirate Ship'),
     illustration: 'pirate',
   },
   bath: {
-    title: 'Badekarhavet',
-    description:
+    title: tr('Badekarhavet', 'The Bathtub Sea'),
+    description: tr(
       'Blikkvakta har lagt ut i en såpekopp. Sett i proppen og skru på krana for å løfte båtene. Såpe lager bobler du kan hoppe på.\n\n' +
       'Badeanda har aldri prøvd å fly. Den ser på boblene med stor interesse.',
-    chapter: 'Badekarhavet',
+      'The tin guard has set sail in a soap dish. Put in the plug and turn on the tap to lift the boats. Use soap to make bubbles you can jump on.\n\n' +
+      'The rubber duck has never flown and is watching the bubbles with great interest.',
+    ),
+    chapter: tr('Badekarhavet', 'The Bathtub Sea'),
     illustration: 'bath',
   },
   garden: {
-    title: 'Skjæras skatt',
-    description:
+    title: tr('Skjæras skatt', 'The Magpie\'s Treasure'),
+    description: tr(
       'Blikkvakta rekker fram det lysende byltet. Ei skjære stuper inn og snapper det. Nå trenger dere hverandres hjelp.\n\n' +
       'Ute er gresset en skog og hageslangen ei elv. I et reir høyt oppe ligger blanke skatter og en teskje som piratene tror er en spade.',
-    chapter: 'Hagen',
+      'The tin guard holds out the glowing bundle. A magpie swoops in and snatches it. Now you need each other\'s help.\n\n' +
+      'Outside, the grass is a forest and the hose is a river. High up in a nest are shiny treasures and a teaspoon the pirates think is a shovel.',
+    ),
+    chapter: tr('Hagen', 'The Garden'),
     illustration: 'garden',
   },
   finale: {
-    title: 'Den andre vuggesangen',
-    description:
+    title: tr('Den andre vuggesangen', 'The Second Lullaby'),
+    description: tr(
       'I reiret ligger en sovende blikkvakt i ei bittelita vugge. Over den henger den siste tonen. Storebroren lånte den fineste tonen han kjente for å hjelpe ham å sove. De andre vaktene ga ham tid til å komme hjem.\n\n' +
       'Skal de to få dele sangen, eller skal hele huset lage en ny?',
-    chapter: 'Den andre vuggesangen',
+      'In the nest, a tin guard sleeps in a tiny cradle. The last note hangs over him. His big brother borrowed the loveliest note he knew to help him sleep. The other guards were buying him time to get home.\n\n' +
+      'Should the brothers share the song, or should the whole house make a new one?',
+    ),
+    chapter: tr('Den andre vuggesangen', 'The Second Lullaby'),
     illustration: 'song',
   },
   morning: {
-    title: 'Neste morgen',
-    description:
+    title: tr('Neste morgen', 'The Next Morning'),
+    description: tr(
       'Milo våkner. Ved sofaen ligger det noe rødt. Bak veggen hører du at seks klossefolk setter seg til frokost.\n\n' +
       'Ved fyrstikkeska venter det et brev fra badeanda.',
-    chapter: 'Neste morgen',
+      'Milo wakes up. There\'s something red by the sofa. Behind the wall, you hear six block figures sitting down to breakfast.\n\n' +
+      'A letter from the rubber duck is waiting by the matchbox.',
+    ),
+    chapter: tr('Neste morgen', 'The Next Morning'),
     illustration: 'morning',
   },
 } satisfies Record<string, SceneText>
 
 export const storyEndings = {
   home: {
-    title: 'Et hjem i spilledåsen',
-    description:
+    title: tr('Et hjem i spilledåsen', 'A Home in the Music Box'),
+    description: tr(
       'Du legger vugga i spilledåsen. Den lille blikkvakta sovner, og storebroren passer på. Oppe i senga hører Milo den siste tonen. Nå har to små sovet seg gjennom samme vuggesang.\n\n' +
       'Takk for at du listet deg gjennom huset!',
-    chapter: 'Slutt',
+      'You put the cradle in the music box. The little tin guard falls asleep with his brother watching over him. Upstairs in bed, Milo hears the last note. Now two little ones have slept through the same lullaby.\n\n' +
+      'Thanks for tiptoeing through the house!',
+    ),
+    chapter: tr('Slutt', 'The End'),
     illustration: 'music',
   },
   song: {
-    title: 'Husorkesteret',
-    description:
+    title: tr('Husorkesteret', 'The House Orchestra'),
+    description: tr(
       'Klossene spiller piano. Togstrikken gir bass, piratene slår på en tekopp, og fra badet kommer et plopp. Du spiller den siste tonen selv. Milo og den lille blikkvakta sover før den har klinget ut.\n\n' +
       'Takk for at du listet deg gjennom huset!',
-    chapter: 'Slutt',
+      'The block figures play piano. The train\'s rubber band provides the bass, the pirates drum on a teacup, and a plop comes from the bathroom. You play the last note yourself. Milo and the little tin guard are asleep before it fades.\n\n' +
+      'Thanks for tiptoeing through the house!',
+    ),
+    chapter: tr('Slutt', 'The End'),
     illustration: 'song',
   },
 } satisfies Record<string, SceneText>
 
 export const duckLetter = {
-  title: 'Brev fra badeanda',
-  description: '«Hei. Jeg er fremdeles i taket.»\n\nHilsen badeanda',
-  chapter: 'Neste morgen',
+  title: tr('Brev fra badeanda', 'A Letter from the Rubber Duck'),
+  description: tr(
+    '«Hei. Jeg er fremdeles i taket.»\n\nHilsen badeanda',
+    '“Hi. I\'m still on the ceiling.”\n\nLove, the rubber duck',
+  ),
+  chapter: tr('Neste morgen', 'The Next Morning'),
   illustration: 'letter',
 } satisfies SceneText
 
@@ -243,7 +289,7 @@ export function createStoryUI() {
       setText(heading, panel.title)
     }
     heading.setAttribute('aria-label', home ? 'Housemouse' : panel.title)
-    setText(chapterLabel, home ? 'Hele huset er våkent' : (panel.chapter ?? 'Housemouse'))
+    setText(chapterLabel, home ? tr('Hele huset er våkent', 'The Whole House Is Awake') : (panel.chapter ?? 'Housemouse'))
     setText(chapterProgress, panel.progress ?? '')
     chapterProgress.hidden = !panel.progress
     illustration.hidden = !panel.illustration || home
@@ -314,7 +360,7 @@ export function createStoryUI() {
     if (hasKeys) setText(score, `${state.keys} / 3`)
     if (hasHealth) {
       const lives = state.health ?? 0
-      const label = `${lives} av 3 liv`
+      const label = tr(`${lives} av 3 liv`, `${lives} out of 3 lives`)
       if (health.getAttribute('aria-label') !== label) health.setAttribute('aria-label', label)
       hearts.forEach((heart, i) => heart.classList.toggle('lost', i >= lives))
     }
@@ -331,7 +377,7 @@ export function createStoryUI() {
     controls.classList.toggle('unarmed', !state.armed)
     controls.classList.toggle('context-action', Boolean(state.prompt))
     const fire = controls.querySelector('.mg-fire')
-    const actionLabel = state.prompt || 'Skyt en kork'
+    const actionLabel = state.prompt || tr('Skyt en kork', 'Fire a cork')
     if (fire && fire.getAttribute('aria-label') !== actionLabel) {
       fire.setAttribute('aria-label', actionLabel)
     }

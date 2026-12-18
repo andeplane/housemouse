@@ -1,3 +1,4 @@
+import { tr } from './i18n.ts'
 import * as T from 'three'
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
 import { figure, outfit, poseFigure } from './figures.ts'
@@ -395,25 +396,25 @@ export const train: ChapterFactory = (stage) => {
         if (time >= melodyAt + 2.15) {
           audio.piano(81)
           return {
-            hint: 'Følg lyden mot trappa.',
+            hint: tr('Følg lyden mot trappa.', 'Follow the sound toward the stairs.'),
             next: 1,
-            message: 'Siste tone mangler. Nå nynner noen den ovenpå.',
+            message: tr('Siste tone mangler. Nå nynner noen den ovenpå.', 'The last note is missing. Someone upstairs is humming it now.'),
           }
         }
-        if (keysTurned === locks.length) return { hint: 'Lytt når spilledåsen spiller.' }
+        if (keysTurned === locks.length) return { hint: tr('Lytt når spilledåsen spiller.', 'Listen to the music box play.') }
         const ready = close(frame, boxApproach, 0.16) && p.x >= 1.234
-        const prompt = `Vri nøkkel ${keysTurned + 1}`
+        const prompt = tr(`Vri nøkkel ${keysTurned + 1}`, `Turn key ${keysTurned + 1}`)
         if (ready && action) {
           keysTurned++
           audio.play('click')
           if (keysTurned === locks.length) {
             melodyAt = time
             tune.forEach((pitch, i) => audio.piano(pitch, 0.32 + i * 0.24))
-            return { hint: 'Lytt når spilledåsen spiller.' }
+            return { hint: tr('Lytt når spilledåsen spiller.', 'Listen to the music box play.') }
           }
         }
         return {
-          hint: `Vri om de tre nøklene i spilledåsen. ${keysTurned} av 3.`,
+          hint: tr(`Vri om de tre nøklene i spilledåsen. ${keysTurned} av 3.`, `Turn the three keys in the music box. ${keysTurned} of 3.`),
           goal: boxApproach,
           prompt: ready ? prompt : undefined,
         }
@@ -423,24 +424,24 @@ export const train: ChapterFactory = (stage) => {
         if ((action && inspect) || (p.y > 0.35 && p.x < 0.88 && p.z < -5.74)) {
           audio.play('pickup')
           return {
-            hint: 'Finn teip og strikk til toget, eller hopp opp trappa.',
+            hint: tr('Finn teip og strikk til toget, eller hopp opp trappa.', 'Find tape and a rubber band for the train, or jump up the stairs.'),
             next: 2,
-            message: 'Messingstøv! Sporene fortsetter forbi et lite tog.',
+            message: tr('Messingstøv! Sporene fortsetter forbi et lite tog.', 'Brass dust! The tracks lead past a little train.'),
           }
         }
         const aroundBox = p.x > 1.22 && p.z > -5.532
         return {
-          hint: 'Følg den svake tonen. Se etter spor i messingstøvet nederst i trappa.',
+          hint: tr('Følg den svake tonen. Se etter spor i messingstøvet nederst i trappa.', 'Follow the faint note. Look for tracks in the brass dust at the foot of the stairs.'),
           goal: aroundBox ? [1.263, 0, -5.55] : prints,
-          prompt: inspect ? 'Undersøk fotsporene' : undefined,
+          prompt: inspect ? tr('Undersøk fotsporene', 'Inspect the footprints') : undefined,
         }
       }
       if (step < 5 && !boarded() && p.grounded && p.y >= 2.55 && p.z < -8.14) {
         audio.play('collect')
         return {
-          hint: 'Finn holdeplassen og se etter Roborock.',
+          hint: tr('Finn holdeplassen og se etter Roborock.', 'Find the train stop and look for Roborock.'),
           next: 5,
-          message: 'Du kom opp trappa til fots.',
+          message: tr('Du kom opp trappa til fots.', 'You climbed the stairs on foot.'),
         }
       }
       if (step === 2) {
@@ -452,15 +453,15 @@ export const train: ChapterFactory = (stage) => {
           audio.play('pickup')
           if (tapePacked && elasticPacked)
             return {
-              hint: 'Gå til siden av toget og skjøt drivremmen.',
+              hint: tr('Gå til siden av toget og skjøt drivremmen.', 'Go to the side of the train and join the drive belt.'),
               next: 3,
-              message: 'Du har både teip og strikk.',
+              message: tr('Du har både teip og strikk.', 'You have both the tape and the rubber band.'),
             }
         }
         return {
-          hint: `Finn teip og strikk til toget. ${Number(tapePacked) + Number(elasticPacked)} av 2. Du kan også hoppe opp trappa.`,
+          hint: tr(`Finn teip og strikk til toget. ${Number(tapePacked) + Number(elasticPacked)} av 2. Du kan også hoppe opp trappa.`, `Find tape and a rubber band for the train. ${Number(tapePacked) + Number(elasticPacked)} of 2. You can also jump up the stairs.`),
           goal: tapePacked ? elasticAt : tapeAt,
-          prompt: takeTape ? 'Ta teipen' : takeElastic ? 'Ta strikken' : undefined,
+          prompt: takeTape ? tr('Ta teipen', 'Take the tape') : takeElastic ? tr('Ta strikken', 'Take the rubber band') : undefined,
         }
       }
       const byTrain = close(frame, bench, 0.16)
@@ -468,15 +469,15 @@ export const train: ChapterFactory = (stage) => {
         if (action && byTrain) {
           audio.play('pickup')
           return {
-            hint: 'Trekk strikken og fest den i det grønne feltet.',
+            hint: tr('Trekk strikken og fest den i det grønne feltet.', 'Pull the rubber band and fasten it in the green zone.'),
             next: 4,
-            message: 'Teipen holder de to endene sammen.',
+            message: tr('Teipen holder de to endene sammen.', 'The tape is holding the two ends together.'),
           }
         }
         return {
-          hint: 'Skjøt drivremmen med teip ved siden av toget.',
+          hint: tr('Skjøt drivremmen med teip ved siden av toget.', 'Tape the drive belt together beside the train.'),
           goal: bench,
-          prompt: byTrain ? 'Teip sammen drivremmen' : undefined,
+          prompt: byTrain ? tr('Teip sammen drivremmen', 'Tape the drive belt together') : undefined,
         }
       }
       if (step === 4) {
@@ -484,15 +485,15 @@ export const train: ChapterFactory = (stage) => {
           if (ride >= 1) {
             audio.play('collect')
             return {
-              hint: 'Finn holdeplassen og se etter Roborock.',
+              hint: tr('Finn holdeplassen og se etter Roborock.', 'Find the train stop and look for Roborock.'),
               next: 5,
               warp: landing,
-              message: 'Neste stopp: andre etasje.',
+              message: tr('Neste stopp: andre etasje.', 'Next stop: upstairs.'),
             }
           }
           turn.set(0, 0.079, 0.041).applyEuler(loco.rotation).add(at)
           p.reset(turn.x, turn.y, turn.z)
-          return { hint: 'Nattoget tøffer opp langs trappa.', lock: true }
+          return { hint: tr('Nattoget tøffer opp langs trappa.', 'The night train chugs up the stairs.'), lock: true }
         }
         if (repaired) {
           if (action && byTrain) {
@@ -500,15 +501,15 @@ export const train: ChapterFactory = (stage) => {
             audio.piano(57)
             audio.piano(69, 0.14)
             return {
-              hint: 'Nattoget tøffer opp langs trappa.',
+              hint: tr('Nattoget tøffer opp langs trappa.', 'The night train chugs up the stairs.'),
               lock: true,
               warp: [launch.x, launch.y + 0.079, launch.z + 0.041, 0, 0.11],
             }
           }
           return {
-            hint: 'Toget er klart. Gå om bord fra siden.',
+            hint: tr('Toget er klart. Gå om bord fra siden.', 'The train is ready. Board from the side.'),
             goal: bench,
-            prompt: byTrain ? 'Gå om bord' : undefined,
+            prompt: byTrain ? tr('Gå om bord', 'Board the train') : undefined,
           }
         }
         const tension = time - tensionAt
@@ -519,47 +520,47 @@ export const train: ChapterFactory = (stage) => {
           if (secure) {
             repaired = true
             audio.play('collect')
-            return { hint: 'Strikken sitter. Gå om bord!', goal: bench, prompt: 'Gå om bord' }
+            return { hint: tr('Strikken sitter. Gå om bord!', 'The rubber band is secure. All aboard!'), goal: bench, prompt: tr('Gå om bord', 'Board the train') }
           }
           if (!pulling) {
             tensionAt = time
             audio.play('climb')
           } else {
             tensionAt = -Infinity
-            message = 'For lite strekk. Dra igjen, og fest når markøren er i det grønne.'
+            message = tr('For lite strekk. Dra igjen, og fest når markøren er i det grønne.', 'Too loose. Pull again and fasten it when the marker reaches the green zone.')
           }
         }
         return {
           hint:
             pulling || time === tensionAt
-              ? 'Fest når markøren går inn i det grønne feltet.'
-              : 'Trekk strikken og fest den i det grønne feltet.',
+              ? tr('Fest når markøren går inn i det grønne feltet.', 'Fasten it when the marker reaches the green zone.')
+              : tr('Trekk strikken og fest den i det grønne feltet.', 'Pull the rubber band and fasten it in the green zone.'),
           goal: bench,
-          prompt: byTrain ? (secure ? 'Fest strikken' : pulling ? undefined : 'Trekk strikken') : undefined,
+          prompt: byTrain ? (secure ? tr('Fest strikken', 'Fasten the rubber band') : pulling ? undefined : tr('Trekk strikken', 'Pull the rubber band')) : undefined,
           message,
         }
       }
       const atDoor = close(frame, bedroom, 0.147)
-      if (atDoor && action) return { hint: 'Sjørøverskuta står inne på rommet.', done: true }
+      if (atDoor && action) return { hint: tr('Sjørøverskuta står inne på rommet.', 'The pirate ship is inside the room.'), done: true }
       if (step === 5) {
         const atSign = close(frame, boarding, 0.158)
         if ((atSign && action) || (p.x > 1.36 && p.y >= 2.55)) {
           return {
-            hint: 'Hopp opp på Roborock når den snur, eller gå til Milos rom.',
+            hint: tr('Hopp opp på Roborock når den snur, eller gå til Milos rom.', 'Jump onto Roborock when it turns, or head to Milo’s room.'),
             next: 6,
-            message: 'Roborock kjører fra dobbeltsenga og snur like før trappa.',
+            message: tr('Roborock kjører fra dobbeltsenga og snur like før trappa.', 'Roborock drives out from under the bed and turns just before the stairs.'),
           }
         }
         return {
-          hint: 'Se etter Roborock ved holdeplassen oppe på trappa.',
+          hint: tr('Se etter Roborock ved holdeplassen oppe på trappa.', 'Look for Roborock by the train stop at the top of the stairs.'),
           goal: boarding,
-          prompt: atSign ? 'Se etter Roborock' : undefined,
+          prompt: atSign ? tr('Se etter Roborock', 'Look for Roborock') : undefined,
         }
       }
       return {
-        hint: 'Hopp opp på Roborock når den snur, eller gå bort til Milos rom.',
+        hint: tr('Hopp opp på Roborock når den snur, eller gå bort til Milos rom.', 'Jump onto Roborock when it turns, or head to Milo’s room.'),
         goal: bedroom,
-        prompt: atDoor ? 'Gå inn til Milo' : undefined,
+        prompt: atDoor ? tr('Gå inn til Milo', 'Enter Milo’s room') : undefined,
       }
     },
   }

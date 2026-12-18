@@ -5,6 +5,9 @@ import { check } from '../boundaries.mjs'
 const empty = new Map(
   [
     'main.ts',
+    'i18n.ts',
+    'localize-markup.ts',
+    'language-selector.css',
     'campaign.ts',
     'chapter.ts',
     'storyui.ts',
